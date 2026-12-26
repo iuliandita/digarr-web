@@ -1,0 +1,120 @@
+:root {
+  --display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --body: 'Geologica Variable', system-ui, sans-serif;
+  --ink: #0f0f0f;
+  --paper: #e6e6e6;
+  --gutter: max(4vw, 18px);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { background: #000; }
+body { margin: 0; overflow-x: clip; background: #000; color: #fff; font: 400 18px/1.5 var(--body); }
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.022em; line-height: .84; text-wrap: balance; overflow-wrap: break-word; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+img { display: block; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+main:focus, #install:focus { outline: none; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; z-index: 60; left: var(--gutter); top: 0; padding: 12px 18px; background: #fff; color: #000; transform: translateY(-110%); }
+.skip:focus { transform: none; }
+
+.site-header { position: absolute; z-index: 50; inset: 0 0 auto; display: flex; gap: 28px; align-items: center; padding: 22px var(--gutter); color: #fff; }
+.brand { flex: none; }
+.site-header .brand { margin-right: auto; }
+.site-header nav { display: flex; gap: 28px; }
+.site-header nav a, .lang summary { padding: 8px 0; }
+.lang { position: relative; }
+.lang summary { cursor: pointer; white-space: nowrap; }
+.lang ul { position: absolute; right: 0; top: 100%; max-height: 70vh; overflow: auto; padding: 8px 0; background: #fff; color: #000; }
+.lang li a { display: block; padding: 8px 20px; text-decoration: none; white-space: nowrap; }
+.lang li a:hover { text-decoration: underline; }
+.lang li a[aria-current] { font-weight: 600; }
+.lang-code { display: none; }
+
+.button { display: inline-block; padding: 17px 22px; border: 0; background: #fff; color: #000; font: 600 17px/1 var(--body); text-decoration: none; cursor: pointer; }
+.button:hover { text-decoration: underline; }
+
+/* Without the zoom script (no JavaScript, reduced motion, very short windows) the panels are a plain page. */
+.stage { position: relative; padding-top: 46svh; overflow: hidden; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100svh; object-fit: cover; }
+.layer-0 { object-position: 60% 50%; }
+.shade { position: absolute; inset: 0 0 auto; height: 100svh; background: linear-gradient(#0000 45%, #000 98%); }
+.layer-1, .layer-2, .layer-3, .counter { display: none; }
+.panel { position: relative; padding: 0 var(--gutter) 10vh; }
+.panel p { max-width: 31em; margin-top: 26px; font-size: clamp(17px, 1.45vw, 21px); }
+.panel .button { margin-top: 24px; }
+h1 { font-size: min(12.9vw, 34svh, 300px); line-height: .8; }
+h1 span { display: block; }
+.panel h2 { max-width: 6.4em; font-size: clamp(56px, min(10.5vw, 21svh), 176px); }
+
+.zoom .track { height: 700vh; }
+.zoom .stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; }
+.zoom .layer { display: block; height: 100%; }
+.zoom .layer-0 { object-position: 50% 50%; }
+.zoom .layer-1, .zoom .layer-2, .zoom .layer-3 { visibility: hidden; }
+.zoom .shade { inset: 0; height: auto; background: linear-gradient(#000a, #0000 22%), linear-gradient(60deg, #000d 12%, #0000 68%); }
+.zoom .panel { position: absolute; inset: auto 0 7svh; padding: 0 var(--gutter); }
+.zoom .panel ~ .panel { opacity: 0; }
+.zoom .panel.off { pointer-events: none; }
+.zoom .counter { display: block; position: absolute; right: var(--gutter); bottom: 7svh; font: 300 clamp(34px, 4vw, 64px)/1 var(--display); font-variant-numeric: tabular-nums; }
+
+.paper { padding: 14vh var(--gutter) 0; background: var(--paper); color: var(--ink); }
+.paper h2 { font-size: clamp(48px, 6vw, 96px); }
+#install h2 { font-size: clamp(64px, 10.5vw, 176px); }
+.install-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px 60px; align-items: start; margin-top: 5vh; }
+.install-copy { display: grid; gap: 20px; justify-items: start; }
+.install-copy ul { display: grid; gap: 12px; }
+pre { max-width: 100%; margin: 0; overflow: auto; padding: 20px; background: var(--ink); color: #fff; font: 13.5px/1.7 ui-monospace, Menlo, Consolas, monospace; white-space: pre; }
+pre code { font: inherit; }
+.paper .button { background: var(--ink); color: #fff; }
+.shot { width: 100%; height: auto; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 14vh; }
+.pair p { max-width: 32em; margin-top: 18px; }
+.guides { margin-top: 14vh; }
+.guides ul { columns: 3 260px; column-gap: 60px; margin-top: 24px; }
+.guides li { break-inside: avoid; padding: 6px 0; }
+
+.masthead { padding: 30vh var(--gutter) 6vh; }
+.masthead h1 { font-size: clamp(76px, 15vw, 260px); }
+.about { display: grid; gap: 12vh; padding-top: 10vh; }
+.about section { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px 60px; }
+.about section div { display: grid; gap: 16px; max-width: 36em; }
+.about section ul { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+
+.missing { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 7vh; min-height: 100svh; padding: 140px var(--gutter) 7vh; }
+.missing img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+.missing section { position: relative; }
+.missing h1, .missing h2 { font-size: clamp(56px, 11vw, 190px); }
+.missing h2 { font-size: clamp(44px, 6vw, 96px); }
+.missing p { margin-top: 18px; }
+
+.site-footer { display: flex; flex-wrap: wrap; gap: 20px 30px; align-items: center; padding: 14vh var(--gutter) 50px; background: var(--paper); color: var(--ink); font-size: 16px; }
+.site-footer .brand { margin-right: auto; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 12px 30px; }
+.site-footer p { flex-basis: 100%; font-size: 14px; }
+
+@media (max-width: 860px) {
+  .install-grid, .pair, .about section { grid-template-columns: 1fr; }
+  pre { font-size: 12px; }
+  h1 { font-size: min(21vw, 18svh); }
+  .zoom .counter { top: 96px; bottom: auto; }
+  .zoom .layer { object-position: 80% 50%; }
+  .zoom .layer-0 { height: 72%; object-position: 76% 50%; mask: linear-gradient(#000 62%, #0000); }
+  .zoom .shade { background: linear-gradient(#000a, #0000 22%), linear-gradient(0deg, #000d 12%, #0000 72%); }
+  .site-header, .site-header nav { gap: 18px; }
+}
+@media (max-width: 520px) {
+  .to-install, .lang-name { display: none; }
+  .lang-code { display: inline; }
+}
+@media (max-width: 860px) and (orientation: portrait) {
+  .stage { padding-top: 56svh; }
+  .layer-0 { height: 72svh; object-position: 76% 50%; }
+  .shade { height: 73svh; }
+}
+@media (max-width: 360px) {
+  .site-header, .site-header nav { gap: 10px; font-size: 16px; }
+}
