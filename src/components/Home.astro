@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { copy, type Locale } from '../content';
+import record from '../assets/art/record.webp';
+import stylus from '../assets/art/stylus.webp';
+import groove from '../assets/art/groove.webp';
+import wall from '../assets/art/wall.webp';
+import dashboard from '../assets/dashboard.png';
+import command from '../install.sh?raw';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = copy[locale];
+const layers = [record, stylus, groove, wall];
+---
+<SiteLayout locale={locale} zoom>
+  <div class="track" data-track>
+    <div class="stage">
+      <div aria-hidden="true">
+        {layers.map((src, i) => <Image src={src} alt="" class={`layer layer-${i}`} quality={58} widths={[1080, 1620, 2304, 3072]} sizes="(max-width: 860px) 75vh, max(150vw, 225vh)" loading="eager" decoding="async" fetchpriority={i ? 'low' : 'high'} />)}
+        <div class="shade"></div>
+      </div>
+      <section class="panel">
+        <h1>{t.hero.lines.map((line, i) => <span>{i ? line : `${line} `}</span>)}</h1>
+        <p>{t.hero.text}</p>
+        <a class="button" href="#install">{t.hero.action}</a>
+      </section>
+      {t.steps.map(step => <section class="panel"><h2>{step.title}</h2><p>{step.text}</p></section>)}
+      <div class="counter" data-counter aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="paper">
+    <section id="install" tabindex="-1">
+      <h2>{t.install.title}</h2>
+      <div class="install-grid">
+        <div class="install-copy">
+          <p>{t.install.before}</p>
+          <pre data-command tabindex="0" role="region" aria-label={t.install.commandLabel}><code>{command.trimEnd()}</code></pre>
+          <button class="button" type="button" hidden data-copy data-copied={t.ui.copied} data-selected={t.ui.selected}>{t.ui.copy}</button>
+          <span class="visually-hidden" role="status" data-copy-status></span>
+          <ul>
+            {t.install.after.map(line => <li>{line}</li>)}
+            <li>{t.install.backup.text} <a href={t.install.backup.href}>{t.install.backup.link}</a></li>
+          </ul>
+        </div>
+        <Image class="shot" src={dashboard} alt={t.install.shotAlt} widths={[640, 960, 1280]} sizes="(max-width: 860px) 92vw, 53vw" quality={86} />
+      </div>
+    </section>
+    <div class="pair">
+      <section><h2>{t.ai.title}</h2><p>{t.ai.text}</p></section>
+      <section><h2>{t.privacy.title}</h2><p>{t.privacy.text}</p></section>
+    </div>
+    <section class="guides">
+      <h2>{t.guides.title}</h2>
+      <ul>{t.guides.items.map(item => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    </section>
+  </div>
+</SiteLayout>
+<script>
+  import { initZoom } from '../scripts/zoom';
+  import { initCopy } from '../scripts/copy';
+  initZoom();
+  initCopy();
+</script>

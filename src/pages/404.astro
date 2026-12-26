@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import wall from '../assets/art/wall.webp';
+import { copy, locales, pageUrl } from '../content';
+---
+<SiteLayout locale="en" title={copy.en.notFound.title} description={copy.en.notFound.text} noindex>
+  <div class="missing">
+    <Image src={wall} alt="" widths={[1080, 1620, 2304]} sizes="max(100vw, 150vh)" quality={58} loading="eager" />
+    {locales.map((l, i) => {
+      const Heading = i ? 'h2' : 'h1';
+      const t = copy[l].notFound;
+      return <section lang={l}><Heading>{t.title}</Heading><p>{t.text} <a href={pageUrl(l)}>{t.action}</a></p></section>;
+    })}
+  </div>
+</SiteLayout>
