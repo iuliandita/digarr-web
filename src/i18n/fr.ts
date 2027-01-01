@@ -56,6 +56,7 @@ export const fr: Copy = {
   },
   works: {
     title: 'Marche avec ce que tu as déjà',
+    text: "Digarr ne fait qu'une chose : il trouve de la musique qui vaut le détour et te laisse choisir ce que tu gardes. Ton lecteur, ton serveur multimédia et ton outil de téléchargement restent comme ils sont.",
     rows: [
       { label: 'Apprend de', names: ['ListenBrainz', 'Last.fm', 'Spotify', 'Plex', 'Jellyfin', 'Emby', 'Subsonic', 'Discogs'] },
       { label: 'Envoie ce que tu approuves vers', names: ['Lidarr', 'slskd'] },
@@ -63,6 +64,7 @@ export const fr: Copy = {
       { label: "Peut utiliser l'IA de", names: ['Anthropic', 'OpenAI', 'Gemini', 'Ollama'] },
       { label: 'Te prévient via', names: ['Discord', 'Telegram', 'ntfy', 'Apprise'] },
     ],
+    note: 'Last.fm demande un compte payant Last.fm Pro. ListenBrainz est gratuit.',
     link: 'Ce que permet chaque service',
   },
   install: {
@@ -184,7 +186,7 @@ export const fr: Copy = {
       { title: 'Plex, Jellyfin et Emby', text: ["Ton serveur multimédia indique à Digarr ce que tu écoutes et ce que tu as, et il peut recevoir des playlists. Sur Plex, tu indiques quel utilisateur tu es, pour que le reste de la maison n'influence pas tes goûts."], links: [{ label: 'Configurer Plex', href: links.plex }] },
       { title: 'Navidrome et Subsonic', text: ["Digarr lit ta bibliothèque, tes favoris et tes écoutes, et renvoie des playlists. Il reconnaît les artistes d'abord par leurs tags MusicBrainz, puis par les albums exacts quand les tags manquent."], links: [{ label: 'Comment marche la correspondance', href: links.subsonic }] },
       { title: 'Music Assistant', text: ['Pars de ta bibliothèque Music Assistant et envoies-y des playlists.'], links: [{ label: 'Configurer Music Assistant', href: links.musicAssistant }] },
-      { title: 'ListenBrainz et Last.fm', text: ["Ce sont eux qui donnent à Digarr l'image la plus nette de tes goûts, et ils savent quels artistes se ressemblent. Si tu veux, les morceaux que tu approuves y sont aussi ajoutés à tes coups de cœur. C'est désactivé tant que tu ne l'actives pas."], links: [{ label: 'Ce qui est renvoyé', href: links.scrobblers }] },
+      { title: 'ListenBrainz et Last.fm', text: ["Ce sont eux qui donnent à Digarr l'image la plus nette de tes goûts, et ils savent quels artistes se ressemblent. Si tu veux, les morceaux que tu approuves y sont aussi ajoutés à tes coups de cœur. C'est désactivé tant que tu ne l'actives pas.", "Last.fm n'accepte que les clés API des comptes payants Last.fm Pro. ListenBrainz est gratuit."], links: [{ label: 'Ce qui est renvoyé', href: links.scrobblers }] },
       { title: 'Spotify', text: ["Utilise ton historique d'écoute, tes albums enregistrés, les artistes que tu suis et tes playlists, et renvoies-y de nouvelles playlists. Spotify te demande d'enregistrer ta propre application, gratuite. Son propriétaire doit avoir Premium, et cinq personnes au maximum peuvent l'utiliser."], links: [{ label: 'Configurer Spotify', href: links.spotify }] },
       { title: 'Deezer et Discogs', text: ["Découvre à partir de ton Flow Deezer, de tes favoris, des artistes que tu suis et de tes playlists, avec ta propre application Deezer. Discogs ajoute ta collection, ta wantlist et d'autres artistes des mêmes labels."], links: [{ label: 'Configurer Deezer', href: links.deezer }] },
       { title: "Fournisseurs d'IA", text: ["Anthropic, OpenAI, Gemini, Ollama, ou tout service dont l'interface est compatible OpenAI. L'IA suggère des artistes, explique pourquoi ils te correspondent et comprend les ambiances. Tout le reste marche sans elle."], links: [{ label: 'Utiliser un modèle local', href: links.localAi }] },
@@ -210,7 +212,7 @@ export const fr: Copy = {
     first: [
       { title: 'Crée ton compte', text: 'Le premier compte devient admin. Ensuite, les inscriptions sont fermées.' },
       { title: 'Choisis un point de départ', text: "L'assistant te demande si tu utilises Lidarr, Emby, ou aucun des deux. Tu peux passer l'étape IA." },
-      { title: 'Connecte ce avec quoi tu écoutes', text: 'Ouvre Paramètres, puis Connexions, et ajoute au moins un service. ListenBrainz et Last.fm donnent vite de bons résultats.' },
+      { title: 'Connecte ce avec quoi tu écoutes', text: 'Ouvre Paramètres, puis Connexions, et ajoute au moins un service. ListenBrainz est gratuit et donne vite de bons résultats. Last.fm aussi, mais il demande un compte Pro payant.' },
       { title: 'Lance un scan', text: 'Appuie sur Lancer un scan. Quand les premières suggestions arrivent, écoutes-en quelques-unes et décide.' },
     ],
     notes: [
@@ -228,6 +230,7 @@ export const fr: Copy = {
       { q: 'Est-ce que Lidarr est obligatoire ?', a: 'Non. Sans lui, tu peux quand même découvrir des artistes, écouter des extraits, garder une trace de tes trouvailles et envoyer des playlists vers ton serveur multimédia ou Spotify.' },
       { q: "Est-ce que l'IA est obligatoire ?", a: "Non. Digarr peut se contenter de ListenBrainz, de Last.fm et de ta bibliothèque. L'IA ajoute des suggestions, des explications et la recherche par ambiance." },
       { q: 'Combien ça coûte ?', a: "Digarr est gratuit et open source, sous licence MIT. Il n'y a pas de version payante. Si tu choisis un fournisseur d'IA en ligne, tu lui paies ce que tu consommes." },
+      { q: 'Est-ce que Digarr remplace mon lecteur ou Lidarr ?', a: "Non. Il fonctionne à côté d'eux. Digarr trouve de la musique et tu choisis ce que tu gardes. La lecture, le téléchargement et le rangement restent l'affaire des applis que tu utilises déjà." },
       { q: 'Quelle est la différence entre Digarr et Lidarr ?', a: "Lidarr s'occupe d'une collection : il suit des artistes, trouve des sorties et range les fichiers. Digarr intervient avant. Il repère les artistes qui pourraient mériter d'être ajoutés, puis te laisse écouter et décider." },
       { q: 'Est-ce que ça remplace Spotify ?', a: "Seulement pour la découverte. Digarr suggère de la musique et crée des playlists, mais ne diffuse pas lui-même de morceaux entiers. Tu écoutes dans ton lecteur habituel." },
       { q: 'Est-ce que Spotify Premium est obligatoire ?', a: "Seulement si tu veux connecter Spotify. Spotify exige que le propriétaire de l'application enregistrée ait Premium. Tous les autres services marchent sans." },

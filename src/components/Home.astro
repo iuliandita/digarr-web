@@ -60,8 +60,9 @@ const shares = weights.map(weight => percent.format(weight / 100));
   </section>
   <div class="paper">
     <section class="works">
-      <h2>{t.works.title}</h2>
+      <div class="lead"><h2>{t.works.title}</h2><p>{t.works.text}</p></div>
       <dl>{t.works.rows.map(row => <div><dt>{row.label}</dt><dd><ul>{row.names.map(name => <li>{name}</li>)}</ul></dd></div>)}</dl>
+      <p>{t.works.note}</p>
       <p><a href={pageUrl(locale, 'integrations')}>{t.works.link}</a></p>
     </section>
     <section id="install" tabindex="-1">

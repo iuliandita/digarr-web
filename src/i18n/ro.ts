@@ -56,6 +56,7 @@ export const ro: Copy = {
   },
   works: {
     title: 'Merge cu ce ai deja',
+    text: 'Digarr face un singur lucru: găsește muzică ce merită ascultată și te lasă pe tine să hotărăști ce păstrezi. Playerul, serverul media și programul de descărcat rămân cum sunt.',
     rows: [
       { label: 'Învață din', names: ['ListenBrainz', 'Last.fm', 'Spotify', 'Plex', 'Jellyfin', 'Emby', 'Subsonic', 'Discogs'] },
       { label: 'Trimite ce aprobi în', names: ['Lidarr', 'slskd'] },
@@ -63,6 +64,7 @@ export const ro: Copy = {
       { label: 'Poate folosi AI de la', names: ['Anthropic', 'OpenAI', 'Gemini', 'Ollama'] },
       { label: 'Te anunță prin', names: ['Discord', 'Telegram', 'ntfy', 'Apprise'] },
     ],
+    note: 'Last.fm cere un cont plătit Last.fm Pro. ListenBrainz e gratuit.',
     link: 'Ce poate face fiecare serviciu',
   },
   install: {
@@ -184,7 +186,7 @@ export const ro: Copy = {
       { title: 'Plex, Jellyfin și Emby', text: ['Serverul media îi spune lui Digarr ce asculți și ce ai și poate primi playlisturi. În Plex alegi care dintre utilizatori ești tu, ca restul casei să nu-ți schimbe gusturile.'], links: [{ label: 'Configurează Plex', href: links.plex }] },
       { title: 'Navidrome și Subsonic', text: ['Digarr citește biblioteca, favoritele și ce asculți și trimite playlisturi înapoi. Recunoaște artiștii întâi după tagurile MusicBrainz, iar când ele lipsesc, după albume identice.'], links: [{ label: 'Cum se face potrivirea', href: links.subsonic }] },
       { title: 'Music Assistant', text: ['Pornește de la biblioteca ta din Music Assistant și trimite playlisturi în ea.'], links: [{ label: 'Configurează Music Assistant', href: links.musicAssistant }] },
-      { title: 'ListenBrainz și Last.fm', text: ['De aici își face Digarr cea mai clară imagine despre gusturile tale și tot ele știu ce artiști seamănă între ei. Dacă vrei, piesele pe care le aprobi sunt marcate ca preferate și acolo. Opțiunea e oprită până o pornești tu.'], links: [{ label: 'Ce se trimite înapoi', href: links.scrobblers }] },
+      { title: 'ListenBrainz și Last.fm', text: ['De aici își face Digarr cea mai clară imagine despre gusturile tale și tot ele știu ce artiști seamănă între ei. Dacă vrei, piesele pe care le aprobi sunt marcate ca preferate și acolo. Opțiunea e oprită până o pornești tu.', 'Last.fm acceptă doar chei API de la conturi plătite Last.fm Pro. ListenBrainz e gratuit.'], links: [{ label: 'Ce se trimite înapoi', href: links.scrobblers }] },
       { title: 'Spotify', text: ['Folosește istoricul de ascultare, albumele salvate, artiștii urmăriți și playlisturile tale și trimite înapoi playlisturi noi. Spotify îți cere să înregistrezi propria aplicație, gratuit. Proprietarul ei trebuie să aibă Premium și o pot folosi cel mult cinci persoane.'], links: [{ label: 'Configurează Spotify', href: links.spotify }] },
       { title: 'Deezer și Discogs', text: ['Descoperi muzică pornind de la Deezer Flow, favorite, artiștii urmăriți și playlisturi, cu propria aplicație Deezer. Discogs adaugă colecția ta, wantlistul și alți artiști de la aceleași case de discuri.'], links: [{ label: 'Configurează Deezer', href: links.deezer }] },
       { title: 'Furnizori de AI', text: ['Anthropic, OpenAI, Gemini, Ollama sau orice serviciu cu o interfață compatibilă cu OpenAI. AI-ul sugerează artiști, explică de ce ți se potrivesc și înțelege stări. Toate celelalte merg și fără el.'], links: [{ label: 'Folosește un model local', href: links.localAi }] },
@@ -210,7 +212,7 @@ export const ro: Copy = {
     first: [
       { title: 'Fă-ți un cont', text: 'Primul cont devine administrator. După aceea, înregistrarea se închide.' },
       { title: 'Alege de unde pornești', text: 'Configurarea te întreabă dacă folosești Lidarr, Emby sau niciunul. Pasul cu AI poate fi sărit.' },
-      { title: 'Conectează ce folosești la ascultat', text: 'Deschide Setări, apoi Conexiuni, și adaugă cel puțin un serviciu. ListenBrainz și Last.fm dau repede rezultate bune.' },
+      { title: 'Conectează ce folosești la ascultat', text: 'Deschide Setări, apoi Conexiuni, și adaugă cel puțin un serviciu. ListenBrainz e gratuit și dă repede rezultate bune. La fel și Last.fm, dar cere un cont Pro plătit.' },
       { title: 'Pornește o scanare', text: 'Apasă pe Pornește scanarea. Când apar primele sugestii, ascultă câteva și hotărăște.' },
     ],
     notes: [
@@ -228,6 +230,7 @@ export const ro: Copy = {
       { q: 'Am nevoie de Lidarr?', a: 'Nu. Și fără el poți să descoperi artiști, să asculți fragmente, să ții evidența și să trimiți playlisturi pe serverul tău media sau în Spotify.' },
       { q: 'Am nevoie de AI?', a: 'Nu. Lui Digarr îi ajung ListenBrainz, Last.fm și biblioteca ta. AI-ul adaugă mai multe sugestii, explicații și căutarea după stare.' },
       { q: 'Cât costă?', a: 'Digarr e gratuit și open source, sub licența MIT. Nu există versiune plătită. Dacă alegi un furnizor de AI din cloud, îi plătești lui cât consumi.' },
+      { q: 'Înlocuiește Digarr playerul meu sau Lidarr?', a: 'Nu. Lucrează alături de ele. Digarr găsește muzica, iar tu hotărăști ce păstrezi. De redare, descărcare și organizare se ocupă în continuare aplicațiile pe care le folosești deja.' },
       { q: 'Care e diferența dintre Digarr și Lidarr?', a: 'Lidarr are grijă de o colecție: urmărește artiști, găsește lansări și ține fișierele în ordine. Digarr vine înainte. Caută artiști care ar putea merita adăugați și te lasă să asculți și să hotărăști.' },
       { q: 'Înlocuiește Spotify?', a: 'Doar la partea de descoperire. Digarr sugerează muzică și face playlisturi, dar nu redă el însuși melodii întregi. Asculți în playerul tău obișnuit.' },
       { q: 'Am nevoie de Spotify Premium?', a: 'Doar dacă vrei să conectezi Spotify. Spotify cere ca proprietarul aplicației înregistrate să aibă Premium. Toate celelalte servicii merg fără.' },
