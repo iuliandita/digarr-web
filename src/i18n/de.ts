@@ -56,6 +56,7 @@ export const de: Copy = {
   },
   works: {
     title: 'Passt zu deinem Setup',
+    text: 'Digarr macht eine Sache: Es findet Musik, die sich lohnt, und du entscheidest, was bleibt. Dein Player, dein Medienserver und dein Downloader bleiben, wie sie sind.',
     rows: [
       { label: 'Lernt von', names: ['ListenBrainz', 'Last.fm', 'Spotify', 'Plex', 'Jellyfin', 'Emby', 'Subsonic', 'Discogs'] },
       { label: 'Schickt Angenommenes an', names: ['Lidarr', 'slskd'] },
@@ -63,6 +64,7 @@ export const de: Copy = {
       { label: 'Kann KI nutzen von', names: ['Anthropic', 'OpenAI', 'Gemini', 'Ollama'] },
       { label: 'Benachrichtigt dich über', names: ['Discord', 'Telegram', 'ntfy', 'Apprise'] },
     ],
+    note: 'Für Last.fm brauchst du ein kostenpflichtiges Konto bei Last.fm Pro. ListenBrainz ist kostenlos.',
     link: 'Was welcher Dienst kann',
   },
   install: {
@@ -184,7 +186,7 @@ export const de: Copy = {
       { title: 'Plex, Jellyfin und Emby', text: ['Dein Medienserver sagt Digarr, was du hörst und was du hast, und er kann Playlists empfangen. Bei Plex wählst du aus, welcher Nutzer du bist. So verändern andere im Haushalt deinen Geschmack nicht.'], links: [{ label: 'Plex einrichten', href: links.plex }] },
       { title: 'Navidrome und Subsonic', text: ['Digarr liest deine Bibliothek, deine Sterne und was du hörst, und schickt Playlists zurück. Künstler erkennt es zuerst an ihren MusicBrainz-Tags. Fehlen die, vergleicht es exakte Alben.'], links: [{ label: 'So funktioniert der Abgleich', href: links.subsonic }] },
       { title: 'Music Assistant', text: ['Nimm deine Bibliothek in Music Assistant als Ausgangspunkt und schick Playlists dorthin.'], links: [{ label: 'Music Assistant einrichten', href: links.musicAssistant }] },
-      { title: 'ListenBrainz und Last.fm', text: ['Die beiden zeigen Digarr am klarsten, was du magst, und sie wissen, welche Künstler ähnlich klingen. Wenn du willst, werden angenommene Titel auch dort als Lieblingssongs markiert. Das ist aus, bis du es einschaltest.'], links: [{ label: 'Was zurückgeschickt wird', href: links.scrobblers }] },
+      { title: 'ListenBrainz und Last.fm', text: ['Die beiden zeigen Digarr am klarsten, was du magst, und sie wissen, welche Künstler ähnlich klingen. Wenn du willst, werden angenommene Titel auch dort als Lieblingssongs markiert. Das ist aus, bis du es einschaltest.', 'Last.fm akzeptiert nur noch API-Schlüssel von kostenpflichtigen Konten bei Last.fm Pro. ListenBrainz ist kostenlos.'], links: [{ label: 'Was zurückgeschickt wird', href: links.scrobblers }] },
       { title: 'Spotify', text: ['Nutz deinen Hörverlauf, gespeicherte Alben, Künstler, denen du folgst, und Playlists, und schick neue Playlists zurück. Spotify verlangt, dass du eine eigene, kostenlose App registrierst. Wem sie gehört, der braucht Premium, und bis zu fünf Leute können sie nutzen.'], links: [{ label: 'Spotify einrichten', href: links.spotify }] },
       { title: 'Deezer und Discogs', text: ['Entdecke Musik über deinen Deezer Flow, deine Favoriten, Künstler, denen du folgst, und Playlists, mit deiner eigenen Deezer-App. Von Discogs kommen deine Sammlung, deine Wantlist und andere Künstler auf denselben Labels dazu.'], links: [{ label: 'Deezer einrichten', href: links.deezer }] },
       { title: 'KI-Anbieter', text: ['Anthropic, OpenAI, Gemini, Ollama oder jeder Dienst mit einer OpenAI-kompatiblen Schnittstelle. KI schlägt Künstler vor, erklärt, warum sie passen, und versteht Stimmungen. Alles andere geht auch ohne.'], links: [{ label: 'Ein lokales Modell nutzen', href: links.localAi }] },
@@ -210,7 +212,7 @@ export const de: Copy = {
     first: [
       { title: 'Leg dein Konto an', text: 'Das erste Konto wird zum Admin-Konto. Danach ist die Registrierung geschlossen.' },
       { title: 'Wähl einen Startpunkt', text: 'Die Einrichtung fragt, ob du Lidarr, Emby oder keins von beiden nutzt. Den KI-Schritt kannst du überspringen.' },
-      { title: 'Verbinde, womit du hörst', text: 'Öffne Einstellungen, dann Verbindungen, und füg mindestens einen Dienst hinzu. ListenBrainz und Last.fm liefern schnell gute Ergebnisse.' },
+      { title: 'Verbinde, womit du hörst', text: 'Öffne Einstellungen, dann Verbindungen, und füg mindestens einen Dienst hinzu. ListenBrainz ist kostenlos und liefert schnell gute Ergebnisse. Last.fm auch, braucht aber ein kostenpflichtiges Pro-Konto.' },
       { title: 'Starte einen Scan', text: 'Klick auf Scan starten. Wenn die ersten Vorschläge da sind, hör in ein paar rein und entscheide.' },
     ],
     notes: [
@@ -228,6 +230,7 @@ export const de: Copy = {
       { q: 'Brauche ich Lidarr?', a: 'Nein. Auch ohne kannst du Künstler entdecken, reinhören, den Überblick behalten und Playlists an deinen Medienserver oder Spotify schicken.' },
       { q: 'Brauche ich KI?', a: 'Nein. Digarr kommt allein mit ListenBrainz, Last.fm und deiner Bibliothek aus. Mit KI gibt es mehr Vorschläge, Erklärungen und die Suche nach Stimmung.' },
       { q: 'Was kostet es?', a: 'Digarr ist kostenlos und Open Source unter der MIT-Lizenz. Eine Bezahlversion gibt es nicht. Wenn du einen gehosteten KI-Anbieter nimmst, zahlst du dort, was du verbrauchst.' },
+      { q: 'Ersetzt Digarr meinen Player oder Lidarr?', a: 'Nein. Es arbeitet mit ihnen zusammen. Digarr findet Musik, und du entscheidest, was bleibt. Abspielen, Herunterladen und Sortieren übernehmen weiter die Apps, die du schon nutzt.' },
       { q: 'Was ist der Unterschied zwischen Digarr und Lidarr?', a: 'Lidarr kümmert sich um eine Sammlung: Es behält Künstler im Blick, findet Releases und hält Dateien in Ordnung. Digarr kommt davor. Es findet heraus, welche Künstler sich lohnen könnten, und lässt dich reinhören und entscheiden.' },
       { q: 'Ersetzt es Spotify?', a: 'Nur beim Entdecken. Digarr schlägt Musik vor und baut Playlists, streamt aber selbst keine ganzen Songs. Gehört wird in deinem gewohnten Player.' },
       { q: 'Brauche ich Spotify Premium?', a: 'Nur wenn du Spotify verbinden willst. Spotify verlangt Premium von der Person, der die registrierte App gehört. Alle anderen Dienste gehen ohne.' },

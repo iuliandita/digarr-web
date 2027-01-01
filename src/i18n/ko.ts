@@ -56,6 +56,7 @@ export const ko: Copy = {
   },
   works: {
     title: '쓰던 환경 그대로',
+    text: 'Digarr가 하는 일은 하나입니다. 들을 만한 음악을 찾아 주고, 무엇을 남길지는 직접 정합니다. 쓰던 플레이어, 미디어 서버, 다운로드 프로그램은 그대로 둡니다.',
     rows: [
       { label: '취향을 배우는 곳', names: ['ListenBrainz', 'Last.fm', 'Spotify', 'Plex', 'Jellyfin', 'Emby', 'Subsonic', 'Discogs'] },
       { label: '승인한 음악을 보내는 곳', names: ['Lidarr', 'slskd'] },
@@ -63,6 +64,7 @@ export const ko: Copy = {
       { label: '쓸 수 있는 AI', names: ['Anthropic', 'OpenAI', 'Gemini', 'Ollama'] },
       { label: '알림을 보내는 곳', names: ['Discord', 'Telegram', 'ntfy', 'Apprise'] },
     ],
+    note: 'Last.fm을 쓰려면 유료 Last.fm Pro 계정이 필요합니다. ListenBrainz는 무료입니다.',
     link: '서비스별로 할 수 있는 일',
   },
   install: {
@@ -184,7 +186,7 @@ export const ko: Copy = {
       { title: 'Plex, Jellyfin, Emby', text: ['미디어 서버는 무엇을 듣고 무엇을 갖고 있는지 Digarr에 알려 주고, 재생목록도 받을 수 있습니다. Plex에서는 어느 사용자가 본인인지 고르기 때문에 같은 집 식구가 들은 음악이 내 취향에 섞이지 않습니다.'], links: [{ label: 'Plex 설정하기', href: links.plex }] },
       { title: 'Navidrome과 Subsonic', text: ['라이브러리와 별표, 재생한 음악을 읽고 재생목록을 돌려보냅니다. 아티스트는 먼저 MusicBrainz 태그로 맞추고, 태그가 없으면 정확히 일치하는 앨범으로 맞춥니다.'], links: [{ label: '매칭 방식', href: links.subsonic }] },
       { title: 'Music Assistant', text: ['Music Assistant 라이브러리를 출발점으로 삼고, 재생목록을 그쪽으로 보냅니다.'], links: [{ label: 'Music Assistant 설정하기', href: links.musicAssistant }] },
-      { title: 'ListenBrainz와 Last.fm', text: ['취향을 가장 또렷하게 보여 주는 서비스이고, 어떤 아티스트끼리 비슷한지도 압니다. 원한다면 승인한 곡에 그쪽에서도 Love 표시를 남길 수 있습니다. 직접 켜기 전까지는 꺼져 있습니다.'], links: [{ label: '돌려보내는 내용', href: links.scrobblers }] },
+      { title: 'ListenBrainz와 Last.fm', text: ['취향을 가장 또렷하게 보여 주는 서비스이고, 어떤 아티스트끼리 비슷한지도 압니다. 원한다면 승인한 곡에 그쪽에서도 Love 표시를 남길 수 있습니다. 직접 켜기 전까지는 꺼져 있습니다.', 'Last.fm은 유료 Last.fm Pro 계정의 API 키만 받습니다. ListenBrainz는 무료입니다.'], links: [{ label: '돌려보내는 내용', href: links.scrobblers }] },
       { title: 'Spotify', text: ['청취 기록, 저장한 앨범, 팔로우하는 아티스트, 재생목록을 활용하고 새 재생목록을 돌려보냅니다. Spotify 정책상 본인 앱을 무료로 등록해야 합니다. 앱 소유자는 Premium이 있어야 하고, 최대 다섯 명까지 쓸 수 있습니다.'], links: [{ label: 'Spotify 설정하기', href: links.spotify }] },
       { title: 'Deezer와 Discogs', text: ['본인의 Deezer 앱을 등록하면 Deezer Flow, 즐겨찾기, 팔로우하는 아티스트, 재생목록에서 새 음악을 찾습니다. Discogs에서는 컬렉션과 원트리스트, 그리고 같은 레이블의 다른 아티스트를 가져옵니다.'], links: [{ label: 'Deezer 설정하기', href: links.deezer }] },
       { title: 'AI 제공 업체', text: ['Anthropic, OpenAI, Gemini, Ollama, 그리고 OpenAI 호환 인터페이스가 있는 모든 서비스를 쓸 수 있습니다. AI는 아티스트를 추천하고, 왜 어울리는지 설명하고, 분위기를 이해합니다. 나머지는 모두 AI 없이 작동합니다.'], links: [{ label: '로컬 모델 사용하기', href: links.localAi }] },
@@ -210,7 +212,7 @@ export const ko: Copy = {
     first: [
       { title: '계정 만들기', text: '첫 계정이 관리자가 됩니다. 그 뒤로는 가입이 닫힙니다.' },
       { title: '출발점 고르기', text: '설정 과정에서 Lidarr를 쓰는지, Emby를 쓰는지, 둘 다 안 쓰는지 묻습니다. AI 단계는 건너뛰어도 됩니다.' },
-      { title: '듣는 서비스 연결하기', text: '설정에서 연결을 열고 서비스를 하나 이상 추가하세요. ListenBrainz와 Last.fm은 금방 좋은 결과를 냅니다.' },
+      { title: '듣는 서비스 연결하기', text: '설정에서 연결을 열고 서비스를 하나 이상 추가하세요. ListenBrainz는 무료이고 금방 좋은 결과를 냅니다. Last.fm도 그렇지만 유료 Pro 계정이 필요합니다.' },
       { title: '스캔하기', text: '스캔 시작을 누르세요. 첫 추천이 도착하면 몇 곡 들어 보고 결정하세요.' },
     ],
     notes: [
@@ -228,6 +230,7 @@ export const ko: Copy = {
       { q: 'Lidarr가 필요한가요?', a: '아니요. 없어도 아티스트를 찾고, 미리 듣고, 기록해 둘 수 있으며, 재생목록을 미디어 서버나 Spotify로 보낼 수 있습니다.' },
       { q: 'AI가 필요한가요?', a: '아니요. ListenBrainz, Last.fm, 내 라이브러리만으로도 작동합니다. AI를 쓰면 추천이 늘고 설명과 분위기 검색이 더해집니다.' },
       { q: '비용이 드나요?', a: 'Digarr는 MIT 라이선스로 공개된 무료 오픈 소스입니다. 유료 버전은 없습니다. 클라우드 AI를 선택하면 쓴 만큼 그 업체에 요금을 냅니다.' },
+      { q: 'Digarr가 플레이어나 Lidarr를 대신하나요?', a: '아니요. 함께 쓰는 앱입니다. Digarr가 음악을 찾고, 무엇을 남길지는 직접 정합니다. 재생, 다운로드, 정리는 이미 쓰고 있는 앱이 그대로 맡습니다.' },
       { q: 'Digarr와 Lidarr는 무엇이 다른가요?', a: 'Lidarr는 컬렉션을 돌봅니다. 아티스트를 추적하고, 릴리스를 찾고, 파일을 정리합니다. Digarr는 그 앞 단계입니다. 추가할 만한 아티스트를 찾아내고, 들어 보고 결정하게 해 줍니다.' },
       { q: 'Spotify를 대신할 수 있나요?', a: '새 음악을 찾는 부분만 그렇습니다. Digarr는 음악을 추천하고 재생목록을 만들지만, 곡 전체를 직접 스트리밍하지는 않습니다. 음악은 평소 쓰던 플레이어로 듣습니다.' },
       { q: 'Spotify Premium이 필요한가요?', a: 'Spotify를 연결할 때만 필요합니다. Spotify는 등록하는 앱의 소유자에게 Premium을 요구합니다. 다른 서비스는 모두 Premium 없이 쓸 수 있습니다.' },
