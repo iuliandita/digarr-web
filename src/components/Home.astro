@@ -40,7 +40,7 @@ const shares = weights.map(weight => percent.format(weight / 100));
         {t.queue.text.map(line => <p>{line}</p>)}
         <p><a href={pageUrl(locale, 'features')}>{t.queue.link}</a></p>
       </div>
-      <Image class="shot" src={queue} alt={t.queue.shotAlt} widths={[640, 960, 1280]} sizes="(max-width: 860px) 92vw, 53vw" quality={86} />
+      <Image class="shot" src={queue} alt={t.queue.shotAlt} widths={[640, 960, 1280, 1920]} sizes="(max-width: 860px) 92vw, 53vw" quality={86} />
     </section>
     <section class="modes">
       <div class="lead"><h2>{t.modes.title}</h2><p>{t.modes.text}</p></div>
@@ -68,7 +68,7 @@ const shares = weights.map(weight => percent.format(weight / 100));
       <h2>{t.install.title}</h2>
       <div class="install-grid">
         <InstallCommand locale={locale} />
-        <Image class="shot" src={dashboard} alt={t.install.shotAlt} widths={[640, 960, 1280]} sizes="(max-width: 860px) 92vw, 53vw" quality={86} />
+        <Image class="shot" src={dashboard} alt={t.install.shotAlt} widths={[640, 960, 1280, 1920]} sizes="(max-width: 860px) 92vw, 53vw" quality={86} />
       </div>
     </section>
     <section class="guides">
