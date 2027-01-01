@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { copy, locales } from '../src/content.ts';
 
 // Names that must survive translation in any string that has them in English.
-const names = ['ListenBrainz', 'Last.fm', 'Spotify', 'Apple Music', 'Deezer', 'Discogs', 'Plex', 'Jellyfin', 'Emby', 'Navidrome', 'Subsonic', 'Music Assistant', 'Lidarr', 'slskd', 'Soulseek', 'MusicBrainz', 'TIDAL', 'Bandcamp', 'AudioMuse-AI', 'Anthropic', 'OpenAI', 'Gemini', 'Ollama', 'Discord', 'Telegram', 'ntfy', 'Apprise', 'Home Assistant', 'Docker', 'PostgreSQL', 'OpenSSL', 'Unraid', 'Synology', 'Kubernetes', 'Helm', 'Cloudflare', 'MIT', 'M3U', 'XSPF', 'CSV', 'MCP', 'API', 'HTTPS', 'digarr.env', 'localhost:3000', 'Iulian Dita'];
+const names = ['ListenBrainz', 'Last.fm', 'Spotify', 'Apple Music', 'Deezer', 'Discogs', 'Plex', 'Jellyfin', 'Emby', 'Navidrome', 'Subsonic', 'Music Assistant', 'Lidarr', 'slskd', 'Soulseek', 'MusicBrainz', 'TIDAL', 'Bandcamp', 'AudioMuse-AI', 'Anthropic', 'OpenAI', 'Gemini', 'Ollama', 'Discord', 'Telegram', 'ntfy', 'Apprise', 'Home Assistant', 'Docker', 'PostgreSQL', 'OpenSSL', 'Unraid', 'Synology', 'Kubernetes', 'Helm', 'Cloudflare', 'MIT', 'M3U', 'XSPF', 'CSV', 'MCP', 'API', 'HTTPS', 'digarr.env', '127.0.0.1:3000', 'WSL 2', 'PowerShell', 'Iulian Dita'];
 
 function flatten(value, path = '', out = {}) {
   if (typeof value === 'string') out[path] = value;

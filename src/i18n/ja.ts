@@ -14,7 +14,7 @@ export const ja: Copy = {
   },
   hero: { lines: ['音楽の奥に', 'まだ音楽'], text: 'Digarr は、自分のサーバーで動かす音楽発見アプリです。普段聴いている音楽をじっくり調べて、まだ聴いたことのないアーティストやアルバムを見つけます。', action: 'Digarr を導入する' },
   steps: [
-    { title: '始まりは、いつもの音楽', text: 'ListenBrainz、Last.fm、Spotify、Plex、Jellyfin、Emby、Subsonic、Discogs をつなげます。再生履歴がまだなければ、ムードや好きなアーティストから探せます。' },
+    { title: '始まりは、いつもの音楽', text: 'ListenBrainz、Last.fm、Spotify、Plex、Jellyfin、Emby、Subsonic、Discogs をつなげます。再生履歴がまだなければ、好きなアーティストから始められます。AI を使う場合は、ムードからも探せます。' },
     { title: '探し方はいろいろ', text: '似たアーティスト、ジャンル、ムードをたどり、見つけたものにスコアを付けます。スコアの付け方は調整できます。却下したアーティストはしばらく、ブロックしたアーティストは解除するまで出てきません。' },
     { title: '勝手には追加しません', text: '試聴してから、承認、スキップ、却下、ブロックを選びます。自動承認もありますが、自分でオンにするまでオフのままです。' },
     { title: '集めても、聴くだけでも', text: '承認したものは Lidarr か slskd に送られます。どちらも必須ではありません。プレイリストに承認は不要で、Spotify、Navidrome、Jellyfin、Emby、Plex、Music Assistant に送れます。' },
@@ -56,6 +56,7 @@ export const ja: Copy = {
   },
   works: {
     title: 'いまの環境につながる',
+    text: 'Digarr の役目はひとつ。聴く価値のある音楽を見つけ、何を残すかはあなたが決めます。プレーヤー、メディアサーバー、ダウンローダーは今のままで大丈夫です。',
     rows: [
       { label: '好みを知る手がかり', names: ['ListenBrainz', 'Last.fm', 'Spotify', 'Plex', 'Jellyfin', 'Emby', 'Subsonic', 'Discogs'] },
       { label: '承認したものの送り先', names: ['Lidarr', 'slskd'] },
@@ -63,13 +64,15 @@ export const ja: Copy = {
       { label: '利用できる AI', names: ['Anthropic', 'OpenAI', 'Gemini', 'Ollama'] },
       { label: '通知の送り先', names: ['Discord', 'Telegram', 'ntfy', 'Apprise'] },
     ],
+    note: 'Last.fm には有料の Last.fm Pro アカウントが必要です。ListenBrainz は無料です。Spotify には自分で登録した無料の開発者アプリが必要で、その所有者は Premium に加入している必要があります。',
     link: '各サービスでできること',
   },
   install: {
     title: '自分のサーバーで動かす',
     before: '必要なのは Docker と OpenSSL です。データベース込みのコンテナがひとつ起動し、アクセスできるのは動かしているコンピューターからだけです。',
+    windows: { text: 'Windows では、PowerShell ではなく WSL 2 のシェルで実行してください。', link: 'Docker Desktop のガイド', href: links.desktop },
     commandLabel: 'インストールコマンド',
-    after: ['localhost:3000 を開き、まず自分のアカウントを作成してください。最初のアカウントが管理者になります。', 'digarr.env と 2 つのボリュームは消さずに保管してください。このファイルには、保存したサービスのログイン情報を読むための鍵が入っています。'],
+    after: ['127.0.0.1:3000 を開き、まず自分のアカウントを作成してください。最初のアカウントが管理者になります。', 'digarr.env と 2 つのボリュームは消さずに保管してください。このファイルには、保存したサービスのログイン情報を読むための鍵が入っています。'],
     backup: { text: 'アップグレードの前には、毎回バックアップを。', link: 'バックアップと更新の手順', href: links.update },
     shotAlt: 'Digarr のダッシュボード（英語表示）。おすすめのアーティスト 1 組と試聴プレーヤー、却下、スキップ、承認のボタンがある',
   },
@@ -184,8 +187,8 @@ export const ja: Copy = {
       { title: 'Plex、Jellyfin、Emby', text: ['メディアサーバーから、何を聴いているか、何を持っているかがわかります。プレイリストを送ることもできます。Plex ではどのリスナーが自分かを選べるので、家族の再生が好みに混ざりません。'], links: [{ label: 'Plex を設定する', href: links.plex }] },
       { title: 'Navidrome と Subsonic', text: ['ライブラリ、スター、再生した曲を読み取り、プレイリストを送り返します。アーティストの照合にはまず MusicBrainz のタグを使い、タグがなければアルバムの完全一致で判断します。'], links: [{ label: '照合の仕組み', href: links.subsonic }] },
       { title: 'Music Assistant', text: ['Music Assistant のライブラリを出発点にして、プレイリストを送れます。'], links: [{ label: 'Music Assistant を設定する', href: links.musicAssistant }] },
-      { title: 'ListenBrainz と Last.fm', text: ['好みがいちばんはっきりわかるのがこの 2 つで、どのアーティスト同士が似ているかも知っています。希望すれば、承認した曲にそちらでも「Love」を付けられます。自分でオンにするまではオフです。'], links: [{ label: '送り返される内容', href: links.scrobblers }] },
-      { title: 'Spotify', text: ['再生履歴、保存したアルバム、フォロー中のアーティスト、プレイリストを使い、新しいプレイリストを送り返せます。Spotify の決まりで、自分用のアプリ（無料）の登録が必要です。アプリの所有者には Premium が必要で、使えるのは 5 人までです。'], links: [{ label: 'Spotify を設定する', href: links.spotify }] },
+      { title: 'ListenBrainz と Last.fm', text: ['好みがいちばんはっきりわかるのがこの 2 つで、どのアーティスト同士が似ているかも知っています。希望すれば、承認した曲にそちらでも「Love」を付けられます。自分でオンにするまではオフです。', 'Last.fm で使えるのは、有料の Last.fm Pro アカウントの API キーだけです。ListenBrainz は無料です。'], links: [{ label: '送り返される内容', href: links.scrobblers }] },
+      { title: 'Spotify', text: ['再生履歴、保存したアルバム、フォロー中のアーティスト、プレイリストを使い、新しいプレイリストを送り返せます。Spotify の決まりで、自分用のアプリ（無料）の登録が必要です。アプリの所有者には Premium が必要で、使えるのは 5 人までです。', 'Digarr を動かしているコンピューターでは 127.0.0.1 で使えます。ほかの端末から使うには、Spotify の決まりで HTTPS のアドレスが必要です。'], links: [{ label: 'Spotify を設定する', href: links.spotify }] },
       { title: 'Deezer と Discogs', text: ['自分の Deezer アプリを用意すると、Deezer の Flow、お気に入り、フォロー中のアーティスト、プレイリストから探せます。Discogs からは、コレクション、ウォントリスト、同じレーベルのほかのアーティストが加わります。'], links: [{ label: 'Deezer を設定する', href: links.deezer }] },
       { title: 'AI プロバイダー', text: ['Anthropic、OpenAI、Gemini、Ollama、または OpenAI 互換のインターフェースを持つサービスが使えます。AI はアーティストを提案し、合う理由を説明し、ムードを読み取ります。それ以外はすべて AI なしで動きます。'], links: [{ label: 'ローカルモデルを使う', href: links.localAi }] },
       { title: 'まだ実験的なもの', text: ['TIDAL、Bandcamp、AudioMuse-AI は、管理者が実験的な連携をオンにするまで表示されません。AudioMuse-AI は、手持ちの音楽を音の響きで比べます。TIDAL のログインはまだ実際のアカウントで試せていないので、使った結果を教えてもらえると助かります。'], links: [{ label: 'AudioMuse-AI を設定する', href: links.audiomuse }, { label: 'ディスカッション', href: links.discussions }] },
@@ -210,7 +213,7 @@ export const ja: Copy = {
     first: [
       { title: 'アカウントを作る', text: '最初のアカウントが管理者になります。そのあと、新規登録は閉じられます。' },
       { title: '出発点を選ぶ', text: 'セットアップで、Lidarr を使うか、Emby を使うか、どちらも使わないかを聞かれます。AI の手順は飛ばせます。' },
-      { title: '聴いているサービスをつなぐ', text: '「設定」の「接続」を開き、サービスを少なくともひとつ追加します。ListenBrainz と Last.fm なら、早くから良い結果が出ます。' },
+      { title: '聴いているサービスをつなぐ', text: '「設定」の「接続」を開き、サービスを少なくともひとつ追加します。ListenBrainz は無料で、早くから良い結果が出ます。Last.fm も同様ですが、有料の Pro アカウントが必要です。' },
       { title: 'スキャンする', text: '「スキャンを開始」を押します。最初のおすすめが届いたら、いくつか聴いて決めてください。' },
     ],
     notes: [
@@ -228,6 +231,7 @@ export const ja: Copy = {
       { q: 'Lidarr は必要ですか？', a: 'いいえ。なくても、アーティストを見つけ、試聴し、記録しておけます。プレイリストをメディアサーバーや Spotify に送ることもできます。' },
       { q: 'AI は必要ですか？', a: 'いいえ。Digarr は ListenBrainz、Last.fm、手持ちのライブラリだけでも動きます。AI を使うと、おすすめが増え、説明とムード検索が加わります。' },
       { q: '料金はかかりますか？', a: 'Digarr は無料で、MIT ライセンスのオープンソースです。有料版はありません。クラウドの AI を選んだ場合は、使った分をその事業者に支払います。' },
+      { q: 'Digarr はプレーヤーや Lidarr の代わりになりますか？', a: 'いいえ。それらと並べて使うものです。Digarr が音楽を見つけ、何を残すかはあなたが決めます。再生、ダウンロード、整理は、すでに使っているアプリがこれまでどおり担当します。' },
       { q: 'Digarr と Lidarr は何が違いますか？', a: 'Lidarr はコレクションの面倒を見ます。アーティストを追いかけ、リリースを探し、ファイルを整えます。Digarr はその前の段階です。加える価値がありそうなアーティストを探し出し、聴いて決められるようにします。' },
       { q: 'Spotify の代わりになりますか？', a: '代わりになるのは、音楽を見つける部分だけです。Digarr はおすすめを出し、プレイリストを作りますが、曲をまるごと配信する機能はありません。聴くのはいつものプレーヤーです。' },
       { q: 'Spotify Premium は必要ですか？', a: 'Spotify をつなぐ場合だけ必要です。登録するアプリの所有者が Premium に加入していることを Spotify が求めています。ほかのサービスは、Premium なしですべて使えます。' },

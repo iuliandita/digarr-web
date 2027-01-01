@@ -14,7 +14,7 @@ export const pl: Copy = {
   },
   hero: { lines: ['W środku', 'jest więcej'], text: 'Digarr pomaga odkrywać muzykę i działa na twoim serwerze. Przygląda się temu, czego już słuchasz, i znajduje artystów i albumy, których jeszcze nie znasz.', action: 'Zainstaluj Digarr' },
   steps: [
-    { title: 'Najpierw to, czego słuchasz', text: 'Podłącz ListenBrainz, Last.fm, Spotify, Plex, Jellyfin, Emby, Subsonic albo Discogs. Nie masz jeszcze historii? Szukaj według nastroju albo zacznij od artysty, którego lubisz.' },
+    { title: 'Najpierw to, czego słuchasz', text: 'Podłącz ListenBrainz, Last.fm, Spotify, Plex, Jellyfin, Emby, Subsonic albo Discogs. Nie masz jeszcze historii? Zacznij od artysty, którego lubisz. Jeśli używasz AI, możesz też szukać według nastroju.' },
     { title: 'Szuka na kilka sposobów', text: 'Digarr sprawdza podobnych artystów, gatunki i nastroje, a potem ocenia to, co znajdzie. Sposób oceniania możesz zmienić. Odrzuceni artyści znikają na jakiś czas, a zablokowani do momentu, aż ich odblokujesz.' },
     { title: 'Niczego nie doda bez ciebie', text: 'Posłuchaj fragmentu, a potem zatwierdź, pomiń, odrzuć albo zablokuj. Jest też automatyczne zatwierdzanie, ale jest wyłączone, dopóki go nie włączysz.' },
     { title: 'Zachowaj albo tylko słuchaj', text: 'Zatwierdzone propozycje trafiają do Lidarr lub slskd, ale żaden z nich nie jest wymagany. Playlisty nie wymagają zatwierdzania. Możesz je wysłać do Spotify, Navidrome, Jellyfin, Emby, Plex lub Music Assistant.' },
@@ -56,6 +56,7 @@ export const pl: Copy = {
   },
   works: {
     title: 'Działa z tym, co już masz',
+    text: 'Digarr robi jedną rzecz: znajduje muzykę wartą posłuchania, a ty decydujesz, co zostaje. Twój odtwarzacz, serwer multimediów i program do pobierania zostają takie, jakie są.',
     rows: [
       { label: 'Poznaje twój gust przez', names: ['ListenBrainz', 'Last.fm', 'Spotify', 'Plex', 'Jellyfin', 'Emby', 'Subsonic', 'Discogs'] },
       { label: 'Zatwierdzone wysyła do', names: ['Lidarr', 'slskd'] },
@@ -63,13 +64,15 @@ export const pl: Copy = {
       { label: 'Może korzystać z AI od', names: ['Anthropic', 'OpenAI', 'Gemini', 'Ollama'] },
       { label: 'Powiadamia przez', names: ['Discord', 'Telegram', 'ntfy', 'Apprise'] },
     ],
+    note: 'Last.fm wymaga płatnego konta Last.fm Pro. ListenBrainz jest darmowy. Spotify wymaga własnej, darmowej aplikacji deweloperskiej, a jej właściciel musi mieć Premium.',
     link: 'Co potrafi każda usługa',
   },
   install: {
     title: 'Uruchom u siebie',
     before: 'Potrzebujesz Dockera i OpenSSL. To polecenie uruchamia jeden kontener z wbudowaną bazą danych. Dostęp do niego ma tylko komputer, na którym działa.',
+    windows: { text: 'W systemie Windows uruchom je w powłoce WSL 2, nie w PowerShell.', link: 'Poradnik: Docker Desktop', href: links.desktop },
     commandLabel: 'Polecenie instalacji',
-    after: ['Otwórz localhost:3000 i od razu załóż swoje konto. Pierwsze konto dostaje uprawnienia administratora.', 'Zachowaj plik digarr.env i oba wolumeny. W pliku jest klucz do zapisanych danych logowania do usług.'],
+    after: ['Otwórz 127.0.0.1:3000 i od razu załóż swoje konto. Pierwsze konto dostaje uprawnienia administratora.', 'Zachowaj plik digarr.env i oba wolumeny. W pliku jest klucz do zapisanych danych logowania do usług.'],
     backup: { text: 'Przed każdą aktualizacją zrób kopię zapasową.', link: 'Jak zrobić kopię i aktualizację', href: links.update },
     shotAlt: 'Panel Digarr (interfejs po angielsku) z jednym proponowanym artystą, odtwarzaczem fragmentów oraz przyciskami odrzucania, pomijania i zatwierdzania',
   },
@@ -184,8 +187,8 @@ export const pl: Copy = {
       { title: 'Plex, Jellyfin i Emby', text: ['Serwer multimediów mówi Digarr, czego słuchasz i co masz, i może odbierać playlisty. W Plex wskazujesz, który słuchacz to ty, więc inni domownicy nie wpływają na twój gust.'], links: [{ label: 'Skonfiguruj Plex', href: links.plex }] },
       { title: 'Navidrome i Subsonic', text: ['Digarr odczytuje twoją bibliotekę, ulubione i to, czego słuchasz, a playlisty odsyła z powrotem. Artystów dopasowuje najpierw po tagach MusicBrainz, a gdy ich brakuje, po dokładnie zgodnych albumach.'], links: [{ label: 'Jak działa dopasowywanie', href: links.subsonic }] },
       { title: 'Music Assistant', text: ['Potraktuj bibliotekę Music Assistant jako punkt wyjścia i wysyłaj do niej playlisty.'], links: [{ label: 'Skonfiguruj Music Assistant', href: links.musicAssistant }] },
-      { title: 'ListenBrainz i Last.fm', text: ['Dają Digarr najdokładniejszy obraz twojego gustu i wiedzą, którzy artyści brzmią podobnie. Jeśli chcesz, zatwierdzone utwory trafią tam także do ulubionych. Ta opcja jest wyłączona, dopóki jej nie włączysz.'], links: [{ label: 'Co jest odsyłane', href: links.scrobblers }] },
-      { title: 'Spotify', text: ['Korzystaj z historii słuchania, zapisanych albumów, obserwowanych artystów i playlist, a nowe playlisty wysyłaj z powrotem. Spotify wymaga zarejestrowania własnej, darmowej aplikacji. Jej właściciel musi mieć Premium, a korzystać z niej może do pięciu osób.'], links: [{ label: 'Skonfiguruj Spotify', href: links.spotify }] },
+      { title: 'ListenBrainz i Last.fm', text: ['Dają Digarr najdokładniejszy obraz twojego gustu i wiedzą, którzy artyści brzmią podobnie. Jeśli chcesz, zatwierdzone utwory trafią tam także do ulubionych. Ta opcja jest wyłączona, dopóki jej nie włączysz.', 'Last.fm przyjmuje tylko klucze API z płatnych kont Last.fm Pro. ListenBrainz jest darmowy.'], links: [{ label: 'Co jest odsyłane', href: links.scrobblers }] },
+      { title: 'Spotify', text: ['Korzystaj z historii słuchania, zapisanych albumów, obserwowanych artystów i playlist, a nowe playlisty wysyłaj z powrotem. Spotify wymaga zarejestrowania własnej, darmowej aplikacji. Jej właściciel musi mieć Premium, a korzystać z niej może do pięciu osób.', 'Działa pod adresem 127.0.0.1 na komputerze, na którym działa Digarr. Na innych urządzeniach Spotify wymaga adresu HTTPS.'], links: [{ label: 'Skonfiguruj Spotify', href: links.spotify }] },
       { title: 'Deezer i Discogs', text: ['Odkrywaj na podstawie Deezer Flow, ulubionych, obserwowanych artystów i playlist, korzystając z własnej aplikacji Deezer. Discogs dokłada twoją kolekcję, wantlistę i innych artystów z tych samych wytwórni.'], links: [{ label: 'Skonfiguruj Deezer', href: links.deezer }] },
       { title: 'Dostawcy AI', text: ['Anthropic, OpenAI, Gemini, Ollama albo dowolna usługa z interfejsem zgodnym z OpenAI. AI proponuje artystów, wyjaśnia, dlaczego pasują, i rozumie nastroje. Cała reszta działa bez niego.'], links: [{ label: 'Użyj lokalnego modelu', href: links.localAi }] },
       { title: 'Wciąż w fazie prób', text: ['TIDAL, Bandcamp i AudioMuse-AI są ukryte, dopóki administrator nie włączy integracji eksperymentalnych. AudioMuse-AI porównuje brzmienie twojej muzyki. Logowania do TIDAL nikt jeszcze nie sprawdził na prawdziwym koncie, więc daj znać, jak działa.'], links: [{ label: 'Skonfiguruj AudioMuse-AI', href: links.audiomuse }, { label: 'Dyskusje', href: links.discussions }] },
@@ -210,7 +213,7 @@ export const pl: Copy = {
     first: [
       { title: 'Załóż konto', text: 'Pierwsze konto dostaje uprawnienia administratora. Potem rejestracja jest zamknięta.' },
       { title: 'Wybierz punkt wyjścia', text: 'Konfigurator zapyta, czy używasz Lidarr, Emby, czy żadnego z nich. Krok z AI możesz pominąć.' },
-      { title: 'Podłącz to, czym słuchasz', text: 'Otwórz Ustawienia, potem Połączenia i dodaj co najmniej jedną usługę. ListenBrainz i Last.fm szybko dają dobre wyniki.' },
+      { title: 'Podłącz to, czym słuchasz', text: 'Otwórz Ustawienia, potem Połączenia i dodaj co najmniej jedną usługę. ListenBrainz jest darmowy i szybko daje dobre wyniki. Last.fm też, ale wymaga płatnego konta Pro.' },
       { title: 'Uruchom skanowanie', text: 'Kliknij przycisk Uruchom skanowanie. Gdy pojawią się pierwsze propozycje, posłuchaj kilku i zdecyduj.' },
     ],
     notes: [
@@ -228,6 +231,7 @@ export const pl: Copy = {
       { q: 'Czy potrzebuję Lidarr?', a: 'Nie. Bez niego nadal możesz odkrywać artystów, słuchać fragmentów, zapamiętywać znaleziska i wysyłać playlisty na serwer multimediów lub do Spotify.' },
       { q: 'Czy potrzebuję AI?', a: 'Nie. Digarr poradzi sobie z samym ListenBrainz, Last.fm i twoją biblioteką. AI dodaje więcej propozycji, wyjaśnienia i wyszukiwanie według nastroju.' },
       { q: 'Ile to kosztuje?', a: 'Digarr jest darmowy i open source, na licencji MIT. Nie ma wersji płatnej. Jeśli wybierzesz dostawcę AI w chmurze, płacisz mu za to, co zużyjesz.' },
+      { q: 'Czy Digarr zastąpi mój odtwarzacz albo Lidarr?', a: 'Nie. Działa obok nich. Digarr znajduje muzykę, a ty decydujesz, co zostaje. Odtwarzaniem, pobieraniem i porządkowaniem dalej zajmują się aplikacje, których już używasz.' },
       { q: 'Czym Digarr różni się od Lidarr?', a: 'Lidarr dba o kolekcję: śledzi artystów, znajduje wydania i pilnuje porządku w plikach. Digarr działa krok wcześniej. Ustala, których artystów może warto dodać, a ty słuchasz i decydujesz.' },
       { q: 'Czy zastąpi mi Spotify?', a: 'Tylko w odkrywaniu muzyki. Digarr podsuwa propozycje i układa playlisty, ale sam nie odtwarza całych utworów. Słuchasz w swoim zwykłym odtwarzaczu.' },
       { q: 'Czy potrzebuję Spotify Premium?', a: 'Tylko jeśli chcesz podłączyć Spotify. Spotify wymaga, żeby właściciel zarejestrowanej aplikacji miał Premium. Wszystkie inne usługi działają bez niego.' },

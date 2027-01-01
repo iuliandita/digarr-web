@@ -14,7 +14,7 @@ export const zhCN: Copy = {
   },
   hero: { lines: ['细看之下', '别有洞天'], text: 'Digarr 是一款自托管的音乐发现应用。它仔细研究你平时听的音乐，找出你还没听过的艺人和专辑。', action: '安装 Digarr' },
   steps: [
-    { title: '从你常听的音乐开始', text: '连接 ListenBrainz、Last.fm、Spotify、Plex、Jellyfin、Emby、Subsonic 或 Discogs。还没有收听记录？那就按心情，或者从一位喜欢的艺人找起。' },
+    { title: '从你常听的音乐开始', text: '连接 ListenBrainz、Last.fm、Spotify、Plex、Jellyfin、Emby、Subsonic 或 Discogs。还没有收听记录？那就从一位喜欢的艺人找起。如果你使用 AI，也可以按心情搜索。' },
     { title: '不止一种找法', text: 'Digarr 沿着相似艺人、流派和心情去找，并给找到的结果打分。评分方式可以调整。拒绝过的艺人会消失一段时间，屏蔽的艺人则要等你解除屏蔽才会再出现。' },
     { title: '你不点头，就不添加', text: '先试听，再选择批准、跳过、拒绝或屏蔽。自动批准也有，但在你开启之前一直是关闭的。' },
     { title: '可以收藏，也可以只听', text: '批准的内容会送到 Lidarr 或 slskd，两者都不是必需的。播放列表无需批准，可以发送到 Spotify、Navidrome、Jellyfin、Emby、Plex 或 Music Assistant。' },
@@ -56,6 +56,7 @@ export const zhCN: Copy = {
   },
   works: {
     title: '和你现有的服务配合',
+    text: 'Digarr 只做一件事：找出值得一听的音乐，留下什么由你决定。你的播放器、媒体服务器和下载工具都保持原样。',
     rows: [
       { label: '从这些服务了解你的品味', names: ['ListenBrainz', 'Last.fm', 'Spotify', 'Plex', 'Jellyfin', 'Emby', 'Subsonic', 'Discogs'] },
       { label: '把批准的内容送到', names: ['Lidarr', 'slskd'] },
@@ -63,13 +64,15 @@ export const zhCN: Copy = {
       { label: '可以使用的 AI', names: ['Anthropic', 'OpenAI', 'Gemini', 'Ollama'] },
       { label: '通知方式', names: ['Discord', 'Telegram', 'ntfy', 'Apprise'] },
     ],
+    note: 'Last.fm 需要付费的 Last.fm Pro 账号。ListenBrainz 免费。Spotify 需要你自己注册的免费开发者应用，应用所有者需要有 Premium。',
     link: '每项服务能做什么',
   },
   install: {
     title: '在自己的服务器上运行',
     before: '你需要 Docker 和 OpenSSL。下面的命令会启动一个自带数据库的容器，只有运行它的那台电脑能访问。',
+    windows: { text: '在 Windows 上，请在 WSL 2 终端里运行，不要用 PowerShell。', link: 'Docker Desktop 指南', href: links.desktop },
     commandLabel: '安装命令',
-    after: ['打开 localhost:3000，先创建你自己的账号。第一个账号就是管理员。', '请保留 digarr.env 和两个数据卷。这个文件里存着密钥，用来解开已保存的各项服务登录信息。'],
+    after: ['打开 127.0.0.1:3000，先创建你自己的账号。第一个账号就是管理员。', '请保留 digarr.env 和两个数据卷。这个文件里存着密钥，用来解开已保存的各项服务登录信息。'],
     backup: { text: '每次升级前都要备份。', link: '如何备份和更新', href: links.update },
     shotAlt: 'Digarr 仪表盘（英文界面）：一位推荐艺人、试听播放器，以及拒绝、跳过和批准按钮',
   },
@@ -184,8 +187,8 @@ export const zhCN: Copy = {
       { title: 'Plex、Jellyfin 和 Emby', text: ['媒体服务器会告诉 Digarr 你听什么、有什么，也能接收播放列表。在 Plex 上，你可以指定哪位听众是你，这样家里其他人听的歌就不会影响你的品味。'], links: [{ label: '设置 Plex', href: links.plex }] },
       { title: 'Navidrome 和 Subsonic', text: ['Digarr 会读取你的音乐库、星标和播放记录，再把播放列表发送回去。匹配艺人时先看 MusicBrainz 标签，没有标签时再看完全一致的专辑。'], links: [{ label: '匹配如何运作', href: links.subsonic }] },
       { title: 'Music Assistant', text: ['以你的 Music Assistant 音乐库为起点，并把播放列表发送过去。'], links: [{ label: '设置 Music Assistant', href: links.musicAssistant }] },
-      { title: 'ListenBrainz 和 Last.fm', text: ['这两项服务最能清楚反映你的品味，也知道哪些艺人听起来相似。如果你愿意，批准的曲目也会在那边标为喜爱。这项功能在你开启之前是关闭的。'], links: [{ label: '会回传哪些内容', href: links.scrobblers }] },
-      { title: 'Spotify', text: ['使用你的收听记录、保存的专辑、关注的艺人和播放列表，并把新的播放列表发送回去。Spotify 要求你注册一个自己的应用，注册免费。应用所有者需要有 Premium，最多五个人可以使用。'], links: [{ label: '设置 Spotify', href: links.spotify }] },
+      { title: 'ListenBrainz 和 Last.fm', text: ['这两项服务最能清楚反映你的品味，也知道哪些艺人听起来相似。如果你愿意，批准的曲目也会在那边标为喜爱。这项功能在你开启之前是关闭的。', 'Last.fm 只接受付费 Last.fm Pro 账号的 API 密钥。ListenBrainz 免费。'], links: [{ label: '会回传哪些内容', href: links.scrobblers }] },
+      { title: 'Spotify', text: ['使用你的收听记录、保存的专辑、关注的艺人和播放列表，并把新的播放列表发送回去。Spotify 要求你注册一个自己的应用，注册免费。应用所有者需要有 Premium，最多五个人可以使用。', '在运行 Digarr 的电脑上，用 127.0.0.1 就能连接。要从其他设备使用，Spotify 要求 HTTPS 地址。'], links: [{ label: '设置 Spotify', href: links.spotify }] },
       { title: 'Deezer 和 Discogs', text: ['用你自己的 Deezer 应用，从 Deezer 的 Flow、收藏、关注的艺人和播放列表中发现音乐。Discogs 则带来你的收藏、愿望清单，以及同一厂牌的其他艺人。'], links: [{ label: '设置 Deezer', href: links.deezer }] },
       { title: 'AI 服务商', text: ['可以用 Anthropic、OpenAI、Gemini、Ollama，或任何提供 OpenAI 兼容接口的服务。AI 会推荐艺人，解释为什么适合你，也能理解心情。其余功能没有 AI 也照常工作。'], links: [{ label: '使用本地模型', href: links.localAi }] },
       { title: '仍在实验中', text: ['TIDAL、Bandcamp 和 AudioMuse-AI 默认隐藏，要等管理员开启实验性集成才会显示。AudioMuse-AI 比较的是你的音乐听起来如何。TIDAL 登录还没有用真实账号测试过，欢迎反馈使用情况。'], links: [{ label: '设置 AudioMuse-AI', href: links.audiomuse }, { label: '讨论区', href: links.discussions }] },
@@ -210,7 +213,7 @@ export const zhCN: Copy = {
     first: [
       { title: '创建账号', text: '第一个账号会成为管理员。之后注册就会关闭。' },
       { title: '选择起点', text: '设置向导会问你用 Lidarr、Emby，还是都不用。AI 那一步可以跳过。' },
-      { title: '连接你听歌的服务', text: '打开“设置”，再进入“连接”，至少添加一项服务。ListenBrainz 和 Last.fm 很快就能给出不错的结果。' },
+      { title: '连接你听歌的服务', text: '打开“设置”，再进入“连接”，至少添加一项服务。ListenBrainz 免费，很快就能给出不错的结果。Last.fm 也一样，但需要付费的 Pro 账号。' },
       { title: '运行扫描', text: '点击“开始扫描”。第一批推荐到了以后，听几首，再做决定。' },
     ],
     notes: [
@@ -228,6 +231,7 @@ export const zhCN: Copy = {
       { q: '需要 Lidarr 吗？', a: '不需要。没有它，你照样可以发现、试听和记录艺人，并把播放列表发送到媒体服务器或 Spotify。' },
       { q: '需要 AI 吗？', a: '不需要。Digarr 只靠 ListenBrainz、Last.fm 和你的音乐库就能工作。AI 会带来更多推荐、推荐理由和心情搜索。' },
       { q: '要花钱吗？', a: 'Digarr 免费，并以 MIT 许可证开源。没有付费版。如果你选用云端 AI，则按用量向对应的服务商付费。' },
+      { q: 'Digarr 会取代我的播放器或 Lidarr 吗？', a: '不会。它和它们配合使用。Digarr 负责找音乐，留下什么由你决定。播放、下载和整理仍然交给你已经在用的应用。' },
       { q: 'Digarr 和 Lidarr 有什么区别？', a: 'Lidarr 照看的是已有的收藏：追踪艺人、查找发行版本、整理文件。Digarr 在它之前一步：找出哪些艺人可能值得加入，让你先听再决定。' },
       { q: '它能代替 Spotify 吗？', a: '只能代替发现音乐的那部分。Digarr 会推荐音乐、生成播放列表，但本身不提供完整歌曲的串流。听歌还是用你平时的播放器。' },
       { q: '需要 Spotify Premium 吗？', a: '只有想连接 Spotify 时才需要。Spotify 要求所注册应用的所有者拥有 Premium。其他服务都不需要它。' },

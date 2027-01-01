@@ -14,7 +14,7 @@ export const nl: Copy = {
   },
   hero: { lines: ['Er zit nog', 'meer in'], text: 'Met Digarr ontdek je muziek vanaf je eigen server. Het kijkt goed naar wat je al draait en vindt artiesten en albums die je nog niet kent.', action: 'Digarr installeren' },
   steps: [
-    { title: 'Het begint met wat je draait', text: 'Koppel ListenBrainz, Last.fm, Spotify, Plex, Jellyfin, Emby, Subsonic of Discogs. Nog geen luistergeschiedenis? Zoek dan op een sfeer of op een artiest die je goed vindt.' },
+    { title: 'Het begint met wat je draait', text: 'Koppel ListenBrainz, Last.fm, Spotify, Plex, Jellyfin, Emby, Subsonic of Discogs. Nog geen luistergeschiedenis? Begin dan met een artiest die je goed vindt. Gebruik je AI, dan kun je ook op een sfeer zoeken.' },
     { title: 'Meer manieren om te zoeken', text: 'Digarr volgt vergelijkbare artiesten, genres en sferen, en geeft elke vondst een score. Hoe die score werkt, kun je aanpassen. Afgewezen artiesten blijven een tijdje weg, geblokkeerde tot je de blokkade opheft.' },
     { title: 'Er komt niets bij zonder jou', text: 'Luister naar een fragment en keur goed, sla over, wijs af of blokkeer. Automatisch goedkeuren kan ook. Dat staat uit tot je het aanzet.' },
     { title: 'Bewaren, of alleen luisteren', text: 'Wat je goedkeurt, gaat naar Lidarr of slskd. Geen van beide is verplicht. Playlists hoef je niet goed te keuren. Die gaan naar Spotify, Navidrome, Jellyfin, Emby, Plex of Music Assistant.' },
@@ -56,6 +56,7 @@ export const nl: Copy = {
   },
   works: {
     title: 'Werkt met wat je al draait',
+    text: 'Digarr doet één ding: het vindt muziek die de moeite waard is en laat jou beslissen wat je houdt. Je speler, mediaserver en downloader blijven zoals ze zijn.',
     rows: [
       { label: 'Leert van', names: ['ListenBrainz', 'Last.fm', 'Spotify', 'Plex', 'Jellyfin', 'Emby', 'Subsonic', 'Discogs'] },
       { label: 'Stuurt goedgekeurde muziek naar', names: ['Lidarr', 'slskd'] },
@@ -63,13 +64,15 @@ export const nl: Copy = {
       { label: 'Kan AI gebruiken van', names: ['Anthropic', 'OpenAI', 'Gemini', 'Ollama'] },
       { label: 'Stuurt je meldingen via', names: ['Discord', 'Telegram', 'ntfy', 'Apprise'] },
     ],
+    note: 'Voor Last.fm heb je een betaald account bij Last.fm Pro nodig. ListenBrainz is gratis. Voor Spotify heb je een eigen gratis ontwikkelaarsapp nodig, en de eigenaar daarvan heeft Premium nodig.',
     link: 'Wat elke dienst kan',
   },
   install: {
     title: 'Haal het in huis',
     before: 'Je hebt Docker en OpenSSL nodig. Deze opdracht start één container met de database erin. Alleen de computer waarop hij draait, kan erbij.',
+    windows: { text: 'Op Windows voer je hem uit in een WSL 2-shell, niet in PowerShell.', link: 'Handleiding voor Docker Desktop', href: links.desktop },
     commandLabel: 'Installatieopdracht',
-    after: ['Open localhost:3000 en maak eerst je account aan. Dat wordt het beheerdersaccount.', 'Bewaar digarr.env en beide volumes. In dat bestand staat de sleutel tot je opgeslagen inloggegevens.'],
+    after: ['Open 127.0.0.1:3000 en maak eerst je account aan. Dat wordt het beheerdersaccount.', 'Bewaar digarr.env en beide volumes. In dat bestand staat de sleutel tot je opgeslagen inloggegevens.'],
     backup: { text: 'Maak voor elke update een back-up.', link: 'Zo maak je een back-up en werk je bij', href: links.update },
     shotAlt: 'Het dashboard van Digarr in het Engels met één voorgestelde artiest, een speler voor fragmenten en knoppen om af te wijzen, over te slaan en goed te keuren',
   },
@@ -184,8 +187,8 @@ export const nl: Copy = {
       { title: 'Plex, Jellyfin en Emby', text: ['Je mediaserver vertelt Digarr wat je draait en wat je hebt, en kan playlists ontvangen. Bij Plex kies je welke luisteraar jij bent, zodat huisgenoten jouw smaak niet veranderen.'], links: [{ label: 'Plex instellen', href: links.plex }] },
       { title: 'Navidrome en Subsonic', text: ['Digarr leest je bibliotheek, je sterren en wat je draait, en stuurt playlists terug. Het herkent artiesten eerst aan hun MusicBrainz-tags, en als die ontbreken aan exact dezelfde albums.'], links: [{ label: 'Zo werkt het herkennen', href: links.subsonic }] },
       { title: 'Music Assistant', text: ['Gebruik je bibliotheek in Music Assistant als vertrekpunt en stuur er playlists naartoe.'], links: [{ label: 'Music Assistant instellen', href: links.musicAssistant }] },
-      { title: 'ListenBrainz en Last.fm', text: ['Deze twee geven Digarr het duidelijkste beeld van je smaak, en ze weten welke artiesten op elkaar lijken. Als je wilt, worden nummers die je goedkeurt daar ook als favoriet gemarkeerd. Dat staat uit tot je het aanzet.'], links: [{ label: 'Wat er wordt teruggestuurd', href: links.scrobblers }] },
-      { title: 'Spotify', text: ['Gebruik je luistergeschiedenis, opgeslagen albums, gevolgde artiesten en playlists, en stuur nieuwe playlists terug. Spotify vraagt je om een eigen gratis app te registreren. De eigenaar daarvan heeft Premium nodig, en maximaal vijf mensen kunnen hem gebruiken.'], links: [{ label: 'Spotify instellen', href: links.spotify }] },
+      { title: 'ListenBrainz en Last.fm', text: ['Deze twee geven Digarr het duidelijkste beeld van je smaak, en ze weten welke artiesten op elkaar lijken. Als je wilt, worden nummers die je goedkeurt daar ook als favoriet gemarkeerd. Dat staat uit tot je het aanzet.', 'Last.fm accepteert alleen API-sleutels van betaalde accounts bij Last.fm Pro. ListenBrainz is gratis.'], links: [{ label: 'Wat er wordt teruggestuurd', href: links.scrobblers }] },
+      { title: 'Spotify', text: ['Gebruik je luistergeschiedenis, opgeslagen albums, gevolgde artiesten en playlists, en stuur nieuwe playlists terug. Spotify vraagt je om een eigen gratis app te registreren. De eigenaar daarvan heeft Premium nodig, en maximaal vijf mensen kunnen hem gebruiken.', 'Het werkt via 127.0.0.1 op de computer waarop Digarr draait. Vanaf andere apparaten eist Spotify een HTTPS-adres.'], links: [{ label: 'Spotify instellen', href: links.spotify }] },
       { title: 'Deezer en Discogs', text: ['Ontdek muziek via je Deezer Flow, favorieten, gevolgde artiesten en playlists, met je eigen Deezer-app. Discogs voegt je verzameling en je wantlist toe, plus andere artiesten op dezelfde labels.'], links: [{ label: 'Deezer instellen', href: links.deezer }] },
       { title: 'AI-aanbieders', text: ['Anthropic, OpenAI, Gemini, Ollama of elke dienst met een interface die met OpenAI compatibel is. AI stelt artiesten voor, legt uit waarom ze passen en begrijpt sferen. Al het andere werkt zonder.'], links: [{ label: 'Een lokaal model gebruiken', href: links.localAi }] },
       { title: 'Nog experimenteel', text: ['TIDAL, Bandcamp en AudioMuse-AI blijven verborgen tot een beheerder experimentele integraties aanzet. AudioMuse-AI vergelijkt hoe je muziek klinkt. Inloggen bij TIDAL is nog niet getest met een echt account, dus ervaringen zijn welkom.'], links: [{ label: 'AudioMuse-AI instellen', href: links.audiomuse }, { label: 'Discussions', href: links.discussions }] },
@@ -210,7 +213,7 @@ export const nl: Copy = {
     first: [
       { title: 'Maak je account aan', text: 'Het eerste account wordt het beheerdersaccount. Daarna is de registratie gesloten.' },
       { title: 'Kies een vertrekpunt', text: 'Bij het instellen wordt gevraagd of je Lidarr, Emby of geen van beide gebruikt. De AI-stap kun je overslaan.' },
-      { title: 'Koppel waarmee je luistert', text: 'Open Instellingen, dan Verbindingen, en voeg minstens één dienst toe. ListenBrainz en Last.fm geven snel goede resultaten.' },
+      { title: 'Koppel waarmee je luistert', text: 'Open Instellingen, dan Verbindingen, en voeg minstens één dienst toe. ListenBrainz is gratis en geeft snel goede resultaten. Last.fm ook, maar daarvoor heb je een betaald Pro-account nodig.' },
       { title: 'Start een scan', text: 'Klik op Scan starten. Zijn de eerste suggesties er, beluister er dan een paar en beslis.' },
     ],
     notes: [
@@ -228,6 +231,7 @@ export const nl: Copy = {
       { q: 'Heb ik Lidarr nodig?', a: 'Nee. Ook zonder kun je artiesten ontdekken, fragmenten luisteren, bijhouden wat je vond en playlists naar je mediaserver of Spotify sturen.' },
       { q: 'Heb ik AI nodig?', a: 'Nee. Digarr heeft genoeg aan ListenBrainz, Last.fm en je bibliotheek. Met AI krijg je er meer suggesties, uitleg en zoeken op sfeer bij.' },
       { q: 'Wat kost het?', a: 'Digarr is gratis en open source onder de MIT-licentie. Er is geen betaalde versie. Kies je een gehoste AI-aanbieder, dan betaal je die voor wat je gebruikt.' },
+      { q: 'Vervangt Digarr mijn speler of Lidarr?', a: 'Nee. Het werkt ernaast. Digarr vindt muziek en jij beslist wat je houdt. Afspelen, downloaden en ordenen laat je over aan de apps die je al gebruikt.' },
       { q: 'Wat is het verschil tussen Digarr en Lidarr?', a: 'Lidarr zorgt voor een verzameling: het volgt artiesten, vindt releases en houdt bestanden op orde. Digarr komt daarvoor. Het zoekt uit welke artiesten de moeite waard kunnen zijn, en laat je luisteren en beslissen.' },
       { q: 'Vervangt het Spotify?', a: 'Alleen het ontdekken. Digarr stelt muziek voor en maakt playlists, maar streamt zelf geen hele nummers. Luisteren doe je in je vaste speler.' },
       { q: 'Heb ik Spotify Premium nodig?', a: 'Alleen als je Spotify wilt koppelen. Spotify eist dat de eigenaar van de app die je registreert Premium heeft. Alle andere diensten werken zonder.' },

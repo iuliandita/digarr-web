@@ -14,7 +14,7 @@ export const tr: Copy = {
   },
   hero: { lines: ['Yakından bak,', 'dahası var'], text: 'Digarr, kendi sunucunda çalışan bir müzik keşif uygulaması. Zaten dinlediklerine yakından bakar, henüz duymadığın sanatçıları ve albümleri bulur.', action: "Digarr'ı kur" },
   steps: [
-    { title: 'Önce ne dinlediğine bakar', text: 'ListenBrainz, Last.fm, Spotify, Plex, Jellyfin, Emby, Subsonic veya Discogs bağla. Henüz bir geçmişin yoksa ruh haline ya da sevdiğin bir sanatçıya göre ara.' },
+    { title: 'Önce ne dinlediğine bakar', text: 'ListenBrainz, Last.fm, Spotify, Plex, Jellyfin, Emby, Subsonic veya Discogs bağla. Henüz bir geçmişin yoksa sevdiğin bir sanatçıdan başla. Yapay zeka kullanıyorsan ruh haline göre de arayabilirsin.' },
     { title: 'Aramanın birden çok yolu', text: 'Digarr benzer sanatçıların, türlerin ve ruh hallerinin izini sürer, bulduklarını puanlar. Puanlamayı kendine göre ayarlayabilirsin. Reddettiğin sanatçılar bir süre, engellediklerin ise sen engeli kaldırana kadar karşına çıkmaz.' },
     { title: 'Sensiz hiçbir şey eklenmez', text: 'Önizlemeyi dinle, sonra onayla, geç, reddet ya da engelle. Otomatik onay da var ama sen açana kadar kapalı.' },
     { title: 'Sakla ya da sadece dinle', text: "Onayladıkların Lidarr'a veya slskd'ye gider, ikisi de zorunlu değil. Çalma listeleri için onay gerekmez. Onları Spotify, Navidrome, Jellyfin, Emby, Plex veya Music Assistant'a gönderebilirsin." },
@@ -56,6 +56,7 @@ export const tr: Copy = {
   },
   works: {
     title: 'Elindekilerle çalışır',
+    text: 'Digarr tek bir iş yapar: dinlemeye değer müziği bulur, neyin kalacağına sen karar verirsin. Müzik çaların, medya sunucun ve indirme programın olduğu gibi kalır.',
     rows: [
       { label: 'Zevkini öğrendiği yerler', names: ['ListenBrainz', 'Last.fm', 'Spotify', 'Plex', 'Jellyfin', 'Emby', 'Subsonic', 'Discogs'] },
       { label: 'Onayladıkların nereye gider', names: ['Lidarr', 'slskd'] },
@@ -63,13 +64,15 @@ export const tr: Copy = {
       { label: 'Yapay zeka seçenekleri', names: ['Anthropic', 'OpenAI', 'Gemini', 'Ollama'] },
       { label: 'Bildirim kanalları', names: ['Discord', 'Telegram', 'ntfy', 'Apprise'] },
     ],
+    note: 'Last.fm için ücretli bir Last.fm Pro hesabı gerekir. ListenBrainz ücretsizdir. Spotify için kendi ücretsiz geliştirici uygulaman gerekir, uygulamanın sahibinde de Premium olmalı.',
     link: 'Her hizmet ne yapabiliyor',
   },
   install: {
     title: 'Kendi sunucuna kur',
     before: 'Docker ve OpenSSL gerekir. Bu komut, veritabanı içinde gelen tek bir konteyner başlatır. Ona yalnızca çalıştığı bilgisayardan erişilebilir.',
+    windows: { text: "Windows'ta komutu PowerShell'de değil, WSL 2 kabuğunda çalıştır.", link: 'Docker Desktop rehberi', href: links.desktop },
     commandLabel: 'Kurulum komutu',
-    after: ['localhost:3000 adresini aç ve ilk iş olarak hesabını oluştur. Yönetici hesabı bu olur.', 'digarr.env dosyasını ve iki birimi (volume) sakla. Kayıtlı hizmet girişlerinin anahtarı bu dosyada.'],
+    after: ['127.0.0.1:3000 adresini aç ve ilk iş olarak hesabını oluştur. Yönetici hesabı bu olur.', 'digarr.env dosyasını ve iki birimi (volume) sakla. Kayıtlı hizmet girişlerinin anahtarı bu dosyada.'],
     backup: { text: 'Her güncellemeden önce yedek al.', link: 'Yedekleme ve güncelleme', href: links.update },
     shotAlt: 'Digarr panosu (arayüz İngilizce): önerilen bir sanatçı, önizleme oynatıcısı, reddet, geç ve onayla düğmeleri',
   },
@@ -184,8 +187,8 @@ export const tr: Copy = {
       { title: 'Plex, Jellyfin ve Emby', text: ["Medya sunucun Digarr'a ne dinlediğini ve sende ne olduğunu söyler, çalma listelerini de alabilir. Plex'te hangi dinleyicinin sen olduğunu seçersin, böylece evdeki diğer kişiler senin zevkini etkilemez."], links: [{ label: "Plex'i ayarla", href: links.plex }] },
       { title: 'Navidrome ve Subsonic', text: ['Digarr kütüphaneni, yıldızlılarını ve dinlediklerini okur, çalma listelerini geri gönderir. Sanatçıları önce MusicBrainz etiketlerine göre, etiket yoksa birebir aynı albümlere göre eşleştirir.'], links: [{ label: 'Eşleştirme nasıl çalışır', href: links.subsonic }] },
       { title: 'Music Assistant', text: ['Music Assistant kütüphaneni başlangıç noktası olarak kullan, çalma listelerini oraya gönder.'], links: [{ label: "Music Assistant'ı ayarla", href: links.musicAssistant }] },
-      { title: 'ListenBrainz ve Last.fm', text: ["Digarr'a zevkini en net bu ikisi anlatır, hangi sanatçıların birbirine benzediğini de bilirler. İstersen onayladığın parçalar orada da favorilerine eklenir. Bu, sen açana kadar kapalı."], links: [{ label: 'Geriye ne gönderilir', href: links.scrobblers }] },
-      { title: 'Spotify', text: ['Dinleme geçmişini, kayıtlı albümlerini, takip ettiğin sanatçıları ve çalma listelerini kullan, yeni listeleri geri gönder. Spotify senden ücretsiz bir uygulama kaydetmeni ister. Uygulamanın sahibinde Premium olmalı, uygulamayı en fazla beş kişi kullanabilir.'], links: [{ label: "Spotify'ı ayarla", href: links.spotify }] },
+      { title: 'ListenBrainz ve Last.fm', text: ["Digarr'a zevkini en net bu ikisi anlatır, hangi sanatçıların birbirine benzediğini de bilirler. İstersen onayladığın parçalar orada da favorilerine eklenir. Bu, sen açana kadar kapalı.", 'Last.fm yalnızca ücretli Last.fm Pro hesaplarının API anahtarlarını kabul eder. ListenBrainz ücretsizdir.'], links: [{ label: 'Geriye ne gönderilir', href: links.scrobblers }] },
+      { title: 'Spotify', text: ['Dinleme geçmişini, kayıtlı albümlerini, takip ettiğin sanatçıları ve çalma listelerini kullan, yeni listeleri geri gönder. Spotify senden ücretsiz bir uygulama kaydetmeni ister. Uygulamanın sahibinde Premium olmalı, uygulamayı en fazla beş kişi kullanabilir.', "Digarr'ın çalıştığı bilgisayarda 127.0.0.1 adresiyle çalışır. Diğer cihazlar için Spotify bir HTTPS adresi ister."], links: [{ label: "Spotify'ı ayarla", href: links.spotify }] },
       { title: 'Deezer ve Discogs', text: ['Kendi Deezer uygulamanla Deezer Flow, favorilerin, takip ettiğin sanatçılar ve çalma listelerin üzerinden keşfet. Discogs ise koleksiyonunu, istek listeni ve aynı plak şirketlerindeki diğer sanatçıları ekler.'], links: [{ label: "Deezer'ı ayarla", href: links.deezer }] },
       { title: 'Yapay zeka sağlayıcıları', text: ['Anthropic, OpenAI, Gemini, Ollama ya da OpenAI uyumlu arayüzü olan herhangi bir hizmet. Yapay zeka sanatçı önerir, neden uyduklarını açıklar ve ruh halinden anlar. Geri kalan her şey onsuz çalışır.'], links: [{ label: 'Yerel model kullan', href: links.localAi }] },
       { title: 'Hâlâ deneysel', text: ['TIDAL, Bandcamp ve AudioMuse-AI, bir yönetici deneysel entegrasyonları açana kadar gizlidir. AudioMuse-AI müziğinin nasıl duyulduğunu karşılaştırır. TIDAL girişi henüz gerçek bir hesapla denenmedi, denersen sonucu yazman işimize yarar.'], links: [{ label: "AudioMuse-AI'ı ayarla", href: links.audiomuse }, { label: 'Tartışmalar', href: links.discussions }] },
@@ -210,7 +213,7 @@ export const tr: Copy = {
     first: [
       { title: 'Hesabını oluştur', text: 'İlk hesap yönetici olur. Ondan sonra kayıt kapanır.' },
       { title: 'Başlangıç noktası seç', text: 'Kurulum, Lidarr veya Emby kullanıp kullanmadığını sorar. İkisi de şart değil. Yapay zeka adımını geçebilirsin.' },
-      { title: 'Dinlediğin yeri bağla', text: "Ayarlar'ı, ardından Bağlantılar'ı aç ve en az bir hizmet ekle. ListenBrainz ve Last.fm kısa sürede iyi sonuç verir." },
+      { title: 'Dinlediğin yeri bağla', text: "Ayarlar'ı, ardından Bağlantılar'ı aç ve en az bir hizmet ekle. ListenBrainz ücretsizdir ve kısa sürede iyi sonuç verir. Last.fm de öyle, ama ücretli bir Pro hesabı ister." },
       { title: 'Tarama yap', text: 'Taramayı başlat düğmesine bas. İlk öneriler gelince birkaçını dinle ve karar ver.' },
     ],
     notes: [
@@ -228,6 +231,7 @@ export const tr: Copy = {
       { q: 'Lidarr şart mı?', a: "Hayır. O olmadan da sanatçı keşfedebilir, önizleme dinleyebilir, bulduklarını takip edebilir, medya sunucuna veya Spotify'a çalma listesi gönderebilirsin." },
       { q: 'Yapay zeka şart mı?', a: 'Hayır. Digarr yalnızca ListenBrainz, Last.fm ve kütüphanenle de çalışabilir. Yapay zeka daha fazla öneri, açıklamalar ve ruh haline göre arama ekler.' },
       { q: 'Ücreti ne kadar?', a: 'Digarr ücretsiz ve açık kaynak, MIT lisanslı. Ücretli sürümü yok. Bulutta bir yapay zeka sağlayıcısı seçersen kullandığın kadarını o sağlayıcıya ödersin.' },
+      { q: 'Digarr, müzik çalarımın ya da Lidarr uygulamasının yerini alır mı?', a: 'Hayır. Onlarla birlikte çalışır. Digarr müziği bulur, neyin kalacağına sen karar verirsin. Çalma, indirme ve düzenleme zaten kullandığın uygulamalarda kalır.' },
       { q: 'Digarr ile Lidarr arasındaki fark ne?', a: 'Lidarr bir koleksiyona bakar: sanatçıları izler, yayınları bulur, dosyaları düzenli tutar. Digarr bundan önceki adım. Hangi sanatçıların eklenmeye değer olabileceğini bulur, dinleyip karar vermeyi sana bırakır.' },
       { q: "Spotify'ın yerini tutar mı?", a: 'Yalnızca keşif kısmında. Digarr müzik önerir ve çalma listesi hazırlar ama şarkıların tamamını kendisi çalmaz. Her zamanki müzik çalarında dinlersin.' },
       { q: 'Spotify Premium gerekir mi?', a: "Yalnızca Spotify'ı bağlamak istersen. Spotify, kaydettiğin uygulamanın sahibinde Premium olmasını şart koşuyor. Diğer tüm hizmetler onsuz çalışır." },
