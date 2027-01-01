@@ -3,14 +3,12 @@ import { Image } from 'astro:assets';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import wall from '../assets/art/wall.webp';
 import { copy, locales, pageUrl } from '../content';
+const { title, text, action } = copy.en.notFound;
 ---
-<SiteLayout locale="en" title={copy.en.notFound.title} description={copy.en.notFound.text} noindex>
+<SiteLayout locale="en" title={title} description={text} noindex>
   <div class="missing">
     <Image src={wall} alt="" widths={[1080, 1620, 2304]} sizes="max(100vw, 150vh)" quality={58} loading="eager" />
-    {locales.map((l, i) => {
-      const Heading = i ? 'h2' : 'h1';
-      const t = copy[l].notFound;
-      return <section lang={l}><Heading>{t.title}</Heading><p>{t.text} <a href={pageUrl(l)}>{t.action}</a></p></section>;
-    })}
+    <section><h1>{title}</h1><p>{text} <a href={pageUrl('en')}>{action}</a></p></section>
+    <ul>{locales.filter(l => l !== 'en').map(l => <li lang={l}>{copy[l].notFound.title}. <a href={pageUrl(l)}>{copy[l].notFound.action}</a></li>)}</ul>
   </div>
 </SiteLayout>

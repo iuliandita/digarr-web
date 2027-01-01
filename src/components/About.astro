@@ -1,12 +1,13 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import Masthead from './Masthead.astro';
 import { copy, type Locale } from '../content';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = copy[locale].about;
 ---
 <SiteLayout locale={locale} title={t.title} description={t.description} path="about">
-  <div class="masthead"><h1>{t.title}</h1></div>
+  <Masthead title={t.title} art="record" />
   <div class="paper about">
     {t.sections.map(section => <section>
       <h2>{section.title}</h2>

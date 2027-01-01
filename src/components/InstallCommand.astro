@@ -1,0 +1,20 @@
+---
+import { copy, type Locale } from '../content';
+import command from '../install.sh?raw';
+interface Props { locale: Locale }
+const t = copy[Astro.props.locale];
+---
+<div class="install-copy">
+  <p>{t.install.before}</p>
+  <pre data-command tabindex="0" role="region" aria-label={t.install.commandLabel}><code>{command.trimEnd()}</code></pre>
+  <button class="button" type="button" hidden data-copy data-copied={t.ui.copied} data-selected={t.ui.selected}>{t.ui.copy}</button>
+  <span class="visually-hidden" role="status" data-copy-status></span>
+  <ul>
+    {t.install.after.map(line => <li>{line}</li>)}
+    <li>{t.install.backup.text} <a href={t.install.backup.href}>{t.install.backup.link}</a></li>
+  </ul>
+</div>
+<script>
+  import { initCopy } from '../scripts/copy';
+  initCopy();
+</script>

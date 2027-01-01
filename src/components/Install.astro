@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Masthead from './Masthead.astro';
+import InstallCommand from './InstallCommand.astro';
+import { copy, type Locale } from '../content';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = copy[locale].setup;
+---
+<SiteLayout locale={locale} title={t.title} metaTitle={t.metaTitle} description={t.description} path="install">
+  <Masthead title={t.title} intro={t.intro} art="record" />
+  <div class="paper setup">
+    <section class="wide"><h2>{t.quick}</h2><InstallCommand locale={locale} /></section>
+    <section class="wide">
+      <h2>{t.firstTitle}</h2>
+      <ol>{t.first.map(step => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+    </section>
+    <section>
+      <h2>{t.methodsTitle}</h2>
+      <dl class="methods">{t.methods.map(method => <div><dt>{method.title}</dt><dd>{method.text} <a href={method.href}>{method.link}</a></dd></div>)}</dl>
+    </section>
+    <div class="pair">
+      {t.notes.map(note => <section><h2>{note.title}</h2><p>{note.text}</p><p><a href={note.href}>{note.link}</a></p></section>)}
+    </div>
+  </div>
+</SiteLayout>
