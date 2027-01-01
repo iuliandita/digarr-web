@@ -1,7 +1,0 @@
----
-import About from '../../components/About.astro';
-import { locales, type Locale } from '../../content';
-export const getStaticPaths = () => locales.filter(locale => locale !== 'en').map(locale => ({ params: { locale }, props: { locale } }));
-const { locale } = Astro.props as { locale: Locale };
----
-<About locale={locale} />

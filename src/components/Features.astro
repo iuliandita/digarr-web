@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Masthead from './Masthead.astro';
+import { copy, type Locale } from '../content';
+import review from '../assets/screens/discover-stack.png';
+import modes from '../assets/screens/discovery-modes.png';
+import genres from '../assets/screens/genres.png';
+import playlists from '../assets/screens/playlist-detail.png';
+import library from '../assets/screens/library-health.png';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = copy[locale].features;
+const shots: Record<string, ImageMetadata | undefined> = { review, modes, genres, playlists, library };
+---
+<SiteLayout locale={locale} title={t.title} metaTitle={t.metaTitle} description={t.description} path="features">
+  <Masthead title={t.title} intro={t.intro} art="stylus" />
+  <div class="paper features">
+    {t.sections.map(section => {
+      const shot = shots[section.id];
+      return <section id={section.id} class:list={[shot ? 'split' : 'plain']}>
+        <h2>{section.title}</h2>
+        <div class="prose">
+          {section.text.map(line => <p>{line}</p>)}
+          {section.links.length > 0 && <ul>{section.links.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul>}
+        </div>
+        {shot && <Image class="shot" src={shot} alt={section.shotAlt} widths={[640, 960, 1280]} sizes="(max-width: 860px) 92vw, 53vw" quality={86} />}
+      </section>;
+    })}
+  </div>
+</SiteLayout>
