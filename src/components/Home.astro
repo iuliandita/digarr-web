@@ -1,17 +1,21 @@
 ---
 import { Image } from 'astro:assets';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { copy, type Locale } from '../content';
+import InstallCommand from './InstallCommand.astro';
+import { copy, pageUrl, weights, type Locale } from '../content';
 import record from '../assets/art/record.webp';
 import stylus from '../assets/art/stylus.webp';
 import groove from '../assets/art/groove.webp';
 import wall from '../assets/art/wall.webp';
+import strip from '../assets/art/strip.webp';
 import dashboard from '../assets/dashboard.png';
-import command from '../install.sh?raw';
+import queue from '../assets/screens/discover.png';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = copy[locale];
 const layers = [record, stylus, groove, wall];
+const percent = new Intl.NumberFormat(locale, { style: 'percent' });
+const shares = weights.map(weight => percent.format(weight / 100));
 ---
 <SiteLayout locale={locale} zoom>
   <div class="track" data-track>
@@ -30,35 +34,59 @@ const layers = [record, stylus, groove, wall];
     </div>
   </div>
   <div class="paper">
+    <section class="split">
+      <div class="prose">
+        <h2>{t.queue.title}</h2>
+        {t.queue.text.map(line => <p>{line}</p>)}
+        <p><a href={pageUrl(locale, 'features')}>{t.queue.link}</a></p>
+      </div>
+      <Image class="shot" src={queue} alt={t.queue.shotAlt} widths={[640, 960, 1280]} sizes="(max-width: 860px) 92vw, 53vw" quality={86} />
+    </section>
+    <section class="modes">
+      <div class="lead"><h2>{t.modes.title}</h2><p>{t.modes.text}</p></div>
+      <dl>{t.modes.items.map(item => <div><dt>{item.name}</dt><dd>{item.text}</dd></div>)}</dl>
+      <p>{t.modes.note}</p>
+    </section>
+  </div>
+  <section class="score">
+    <div class="prose"><h2>{t.score.title}</h2><p>{t.score.text}</p></div>
+    <ol>
+      {t.score.parts.map((part, i) => <li>
+        <b>{shares[i]}</b>
+        <Image class={`bar bar-${i}`} src={strip} alt="" quality={70} />
+        <p><strong>{part.name}</strong> {part.text}</p>
+      </li>)}
+    </ol>
+  </section>
+  <div class="paper">
+    <section class="works">
+      <h2>{t.works.title}</h2>
+      <dl>{t.works.rows.map(row => <div><dt>{row.label}</dt><dd><ul>{row.names.map(name => <li>{name}</li>)}</ul></dd></div>)}</dl>
+      <p><a href={pageUrl(locale, 'integrations')}>{t.works.link}</a></p>
+    </section>
     <section id="install" tabindex="-1">
       <h2>{t.install.title}</h2>
       <div class="install-grid">
-        <div class="install-copy">
-          <p>{t.install.before}</p>
-          <pre data-command tabindex="0" role="region" aria-label={t.install.commandLabel}><code>{command.trimEnd()}</code></pre>
-          <button class="button" type="button" hidden data-copy data-copied={t.ui.copied} data-selected={t.ui.selected}>{t.ui.copy}</button>
-          <span class="visually-hidden" role="status" data-copy-status></span>
-          <ul>
-            {t.install.after.map(line => <li>{line}</li>)}
-            <li>{t.install.backup.text} <a href={t.install.backup.href}>{t.install.backup.link}</a></li>
-          </ul>
-        </div>
+        <InstallCommand locale={locale} />
         <Image class="shot" src={dashboard} alt={t.install.shotAlt} widths={[640, 960, 1280]} sizes="(max-width: 860px) 92vw, 53vw" quality={86} />
       </div>
+    </section>
+    <section class="guides">
+      <h2>{t.guides.title}</h2>
+      <ul>{t.guides.items.map(item => <li><a href={item.href}>{item.label}</a></li>)}</ul>
     </section>
     <div class="pair">
       <section><h2>{t.ai.title}</h2><p>{t.ai.text}</p></section>
       <section><h2>{t.privacy.title}</h2><p>{t.privacy.text}</p></section>
     </div>
-    <section class="guides">
-      <h2>{t.guides.title}</h2>
-      <ul>{t.guides.items.map(item => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    <section class="questions">
+      <h2>{t.faq.homeTitle}</h2>
+      <dl>{t.faq.items.slice(0, 4).map(item => <div><dt>{item.q}</dt><dd>{item.a}</dd></div>)}</dl>
+      <p><a href={pageUrl(locale, 'faq')}>{t.faq.more}</a></p>
     </section>
   </div>
 </SiteLayout>
 <script>
   import { initZoom } from '../scripts/zoom';
-  import { initCopy } from '../scripts/copy';
   initZoom();
-  initCopy();
 </script>

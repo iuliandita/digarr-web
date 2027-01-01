@@ -2,31 +2,52 @@
 import zoomInit from '../scripts/zoom-init.js?raw';
 import displayFont from '@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2?url';
 import bodyFont from '@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2?url';
+import displayCyrillic from '@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2?url';
+import bodyCyrillic from '@fontsource-variable/geologica/files/geologica-cyrillic-wght-normal.woff2?url';
 import '@fontsource-variable/sofia-sans-extra-condensed/wght.css';
 import '@fontsource-variable/geologica/wght.css';
-import { copy, locales, localeInfo, pageUrl, links, origin, type Locale } from '../content';
+import { copy, locales, localeInfo, pageUrl, links, origin, type Locale, type Path } from '../content';
 import '../styles/site.css';
-interface Props { locale: Locale; title?: string; description?: string; path?: string; noindex?: boolean; zoom?: boolean }
-const { locale, title, description = copy[locale].meta.description, path = '', noindex = false, zoom = false } = Astro.props;
+interface Props { locale: Locale; title?: string; metaTitle?: string; description?: string; path?: Path; schema?: object; noindex?: boolean; zoom?: boolean }
+const { locale, title, metaTitle = title, description = copy[locale].meta.description, path = '', schema, noindex = false, zoom = false } = Astro.props;
 const t = copy[locale];
 const production = import.meta.env.SITE_ENV === 'production' && !noindex;
 const home = pageUrl(locale);
 const canonical = origin + pageUrl(locale, path);
-const pageTitle = title ? `${title} | Digarr` : t.meta.title;
+const pageTitle = metaTitle ? `${metaTitle} | Digarr` : t.meta.title;
 const ogImage = `${origin}/og/digarr-${locale}.jpg`;
+const fonts = locale === 'uk' || locale === 'ru' ? [displayCyrillic, bodyCyrillic] : [displayFont, bodyFont];
+const pages = [['features', t.ui.features], ['integrations', t.ui.integrations], ['install', t.ui.install], ['faq', t.ui.faq]] as const;
+const author = { '@type': 'Person', name: 'Iulian Dita', url: links.creator };
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Digarr',
-  description: t.meta.description,
-  inLanguage: locale,
-  url: origin + home,
-  applicationCategory: 'MultimediaApplication',
-  operatingSystem: 'Docker',
-  isAccessibleForFree: true,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  license: 'https://opensource.org/licenses/MIT',
-  sameAs: links.project,
+  '@graph': [
+    path === '' ? { '@type': 'WebSite', name: 'Digarr', url: origin + home, inLanguage: locale, description: t.meta.description } : {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Digarr', item: origin + home },
+        { '@type': 'ListItem', position: 2, name: title, item: canonical },
+      ],
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Digarr',
+      description: t.meta.description,
+      inLanguage: locales,
+      url: origin + home,
+      image: ogImage,
+      applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'Linux, Docker, Windows, macOS',
+      featureList: t.features.sections.map(section => section.title),
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      license: 'https://opensource.org/licenses/MIT',
+      author,
+      softwareHelp: { '@type': 'CreativeWork', url: links.docs },
+      sameAs: links.project,
+    },
+    ...(schema ? [schema] : []),
+  ],
 };
 ---
 <!doctype html>
@@ -36,8 +57,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#000000" />
-    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    {fonts.map(font => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
     <meta name="robots" content={production ? 'index, follow' : 'noindex, follow'} />
     {zoom && <script is:inline set:html={zoomInit}></script>}
     {production && <>
@@ -68,11 +88,15 @@ const jsonLd = {
     <header class="site-header">
       <a class="brand" href={home} aria-label={t.ui.home}><img src="/brand/digarr-lockup-dark.svg" width="161" height="56" alt="Digarr" /></a>
       <nav aria-label={t.ui.mainNav}>
-        <a class="to-install" href={`${home}#install`}>{t.ui.install}</a>
+        {pages.map(([page, label]) => <a href={pageUrl(locale, page)} aria-current={page === path ? 'page' : undefined}>{label}</a>)}
         <a href={links.project}>GitHub</a>
       </nav>
-      <details class="lang" data-lang-menu>
-        <summary aria-label={`${t.ui.language}: ${localeInfo[locale].name}`}><span class="lang-name">{localeInfo[locale].name}</span><span class="lang-code">{locale.toUpperCase()}</span></summary>
+      <details class="menu compact" data-menu>
+        <summary>{t.ui.menu}</summary>
+        <ul>{pages.map(([page, label]) => <li><a href={pageUrl(locale, page)} aria-current={page === path ? 'page' : undefined}>{label}</a></li>)}<li><a href={links.project}>GitHub</a></li></ul>
+      </details>
+      <details class="menu lang" data-menu>
+        <summary aria-label={`${t.ui.language}: ${localeInfo[locale].name}`}><span class="lang-name">{localeInfo[locale].name}</span><span class="lang-code">{locale.slice(0, 2).toUpperCase()}</span></summary>
         <ul>{locales.map(l => <li><a href={pageUrl(l, path)} lang={l} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeInfo[l].name}</a></li>)}</ul>
       </details>
     </header>
@@ -80,16 +104,17 @@ const jsonLd = {
     <footer class="site-footer">
       <a class="brand" href={home} aria-label={t.ui.home}><img src="/brand/digarr-lockup.svg" width="161" height="56" alt="Digarr" loading="lazy" /></a>
       <nav aria-label={t.ui.footerNav}>
+        {pages.map(([page, label]) => <a href={pageUrl(locale, page)}>{label}</a>)}
         <a href={links.project}>{t.ui.source}</a>
         <a href={pageUrl(locale, 'about')}>{t.ui.about}</a>
         <a href={links.creator}>{t.ui.madeBy}</a>
         <a href={links.otherProjects}>{t.ui.otherProjects}</a>
       </nav>
-      {zoom && <p>{t.ui.artNote}</p>}
+      <p>{t.ui.artNote}</p>
     </footer>
     <script>
-      import { initLanguage } from '../scripts/language';
-      initLanguage();
+      import { initMenus } from '../scripts/menus';
+      initMenus();
     </script>
   </body>
 </html>

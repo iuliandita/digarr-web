@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Masthead from './Masthead.astro';
+import { copy, type Locale } from '../content';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = copy[locale].faq;
+const schema = { '@type': 'FAQPage', inLanguage: locale, mainEntity: t.items.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) };
+---
+<SiteLayout locale={locale} title={t.title} metaTitle={t.metaTitle} description={t.description} path="faq" schema={schema}>
+  <Masthead title={t.title} art="wall" />
+  <div class="paper faq">
+    {t.items.map(item => <section><h2>{item.q}</h2><p>{item.a}</p></section>)}
+    <ul>{t.links.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+  </div>
+</SiteLayout>

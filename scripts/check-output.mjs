@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { locales, origin, pageUrl, links } from '../src/i18n/shared.ts';
+import { locales, origin, pageUrl, paths, links } from '../src/i18n/shared.ts';
 
-export const contract = { locales, pageUrl, origin, paths: ['', 'about'], repository: links.project, installGuide: links.docker };
+export const contract = { locales, pageUrl, origin, paths, repository: links.project, installGuide: links.docker };
 
 // Generated HTML uses quoted or unquoted attributes; script bodies are not tags.
 function tags(html, name) {
@@ -42,7 +42,7 @@ export function checkOutput(root, production) {
       fail(`${route}: alternates`, same(alternates.map(tag => `${tag.hreflang}:${tag.href}`), production ? expected : []));
       const hrefs = tags(html, 'a').map(tag => tag.href);
       fail(`${route}: application source`, hrefs.includes(contract.repository));
-      if (path === '') fail(`${route}: install guide`, hrefs.includes(contract.installGuide));
+      if (path === '' || path === 'install') fail(`${route}: install guide`, hrefs.includes(contract.installGuide));
       fail(`${route}: injected analytics`, !tags(html, 'script').some(tag => /cloudflareinsights|google-analytics|googletagmanager/i.test(tag.src ?? '') || 'data-cf-beacon' in tag));
     }
   }

@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import record from '../assets/art/record.webp';
+import stylus from '../assets/art/stylus.webp';
+import groove from '../assets/art/groove.webp';
+import wall from '../assets/art/wall.webp';
+const pictures = { record, stylus, groove, wall };
+interface Props { title: string; intro?: string; art: keyof typeof pictures }
+const { title, intro, art } = Astro.props;
+---
+<div class="masthead">
+  <Image src={pictures[art]} alt="" widths={[1080, 1620, 2304]} sizes="max(100vw, 110vh)" quality={58} loading="eager" />
+  <h1>{title}</h1>
+  {intro && <p>{intro}</p>}
+</div>
