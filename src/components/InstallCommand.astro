@@ -5,7 +5,7 @@ interface Props { locale: Locale }
 const t = copy[Astro.props.locale];
 ---
 <div class="install-copy">
-  <p>{t.install.before}</p>
+  <p>{t.install.before} {t.install.windows.text} <a href={t.install.windows.href}>{t.install.windows.link}</a></p>
   <pre data-command tabindex="0" role="region" aria-label={t.install.commandLabel}><code>{command.trimEnd()}</code></pre>
   <button class="button" type="button" hidden data-copy data-copied={t.ui.copied} data-selected={t.ui.selected}>{t.ui.copy}</button>
   <span class="visually-hidden" role="status" data-copy-status></span>

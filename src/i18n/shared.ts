@@ -32,7 +32,7 @@ export const links = {
   project: repo,
   docker: `${file}/deploy/docker/README.md`,
   update: `${file}/deploy/docker/README.md#back-up-and-update`,
-  remote: `${file}/docs/AUTHENTICATION.md#public-origin-and-reverse-proxies`,
+  remote: `${file}/deploy/docker/README.md#open-digarr-from-other-devices`,
   desktop: `${file}/docs/guides/docker-desktop.md`,
   unraid: `${file}/docs/guides/unraid.md`,
   synology: `${file}/docs/guides/synology.md`,
